@@ -23,7 +23,7 @@ export type Pod = Omit<ProofOfDelivery, 'at'>;
     @if (mode() === 'deliver') {
       <form id="pod-form" class="mt-4 space-y-4" [formGroup]="f" (ngSubmit)="submit()" novalidate>
         @if (shipment().codIdr > 0) {
-          <p class="flex items-center gap-3 rounded-xl bg-accent-soft px-4 py-3 text-accent"><app-icon name="banknote" [size]="22" /><span class="text-sm font-bold">{{ i18n.x('Tagih tunai ', 'Collect cash ') }}<span class="text-lg font-extrabold">{{ i18n.idr(shipment().codIdr) }}</span></span></p>
+          <p class="flex items-center gap-3 rounded-xl bg-accent-soft px-4 py-3 text-accent-ink"><app-icon name="banknote" [size]="22" /><span class="text-sm font-bold">{{ i18n.x('Tagih tunai ', 'Collect cash ') }}<span class="text-lg font-extrabold">{{ i18n.idr(shipment().codIdr) }}</span></span></p>
         }
         <div>
           <label class="label" for="pod-name">{{ i18n.x('Nama penerima', 'Recipient name') }}</label>

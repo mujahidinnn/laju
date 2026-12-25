@@ -12,7 +12,7 @@ const SPEEDS = [0, 1, 3, 10, 30];
   host: { class: 'flex items-center gap-2' },
   template: `
     <div class="hidden text-end leading-tight sm:block">
-      <p class="text-[11px] font-bold uppercase tracking-wide text-muted">{{ i18n.x('Jam simulasi', 'Sim clock') }}</p>
+      <p class="text-[11px] font-bold text-muted">{{ i18n.x('Jam simulasi', 'Sim clock') }}</p>
       <p class="flex items-center justify-end gap-1 text-sm font-extrabold tabular-nums">
         @if (store.night()) { <app-icon name="moon" [size]="13" class="text-info" /> }
         {{ i18n.shortDate(store.clock()) }}, {{ i18n.time(store.clock()) }}

@@ -99,7 +99,7 @@ const PAGE_SIZE = 15;
                   <th scope="col" class="w-10"><input type="checkbox" [checked]="allSelected()" [indeterminate]="someSelected()" (change)="toggleAll($any($event.target).checked)" [attr.aria-label]="i18n.x('Pilih semua di halaman ini', 'Select all on this page')" /></th>
                   @for (c of cols(); track c.key) {
                     <th scope="col" [attr.aria-sort]="ariaSort(c.key)">
-                      <button type="button" class="inline-flex items-center gap-1 font-bold uppercase tracking-wide hover:text-ink" (click)="sortBy(c.key)">{{ c.label }}<app-icon [name]="sort() === c.key ? (dir() === 'asc' ? 'chevron-up' : 'chevron-down') : 'arrow-up-down'" [size]="12" /></button>
+                      <button type="button" class="inline-flex items-center gap-1 font-bold hover:text-ink" (click)="sortBy(c.key)">{{ c.label }}<app-icon [name]="sort() === c.key ? (dir() === 'asc' ? 'chevron-up' : 'chevron-down') : 'arrow-up-down'" [size]="12" /></button>
                     </th>
                   }
                   <th scope="col">{{ i18n.x('Rute', 'Route') }}</th>

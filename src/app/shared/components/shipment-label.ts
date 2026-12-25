@@ -14,14 +14,14 @@ import { QrCode } from './qr-code';
     <div class="flex items-start justify-between gap-3 border-b-2 border-black pb-3">
       <div class="flex items-center gap-2"><app-logo [size]="28" /><span class="text-xl font-extrabold">Laju</span></div>
       <div class="text-end">
-        <p class="text-xs font-bold uppercase">{{ labels.service(s().service) }}</p>
+        <p class="text-xs font-bold">{{ labels.service(s().service) }}</p>
         <p class="mono text-lg font-extrabold">{{ s().id }}</p>
       </div>
     </div>
     <div class="grid grid-cols-[1fr_auto] gap-3 py-3">
       <div class="space-y-2 text-sm">
-        <div><p class="text-[10px] font-bold uppercase text-slate-600">{{ i18n.x('Penerima', 'To') }}</p><p class="font-extrabold">{{ s().receiver.name }} · {{ s().receiver.phone }}</p><p>{{ s().receiver.address }}, {{ labels.hub(s().receiver.hub) }}</p></div>
-        <div><p class="text-[10px] font-bold uppercase text-slate-600">{{ i18n.x('Pengirim', 'From') }}</p><p class="font-semibold">{{ s().sender.name }} · {{ s().sender.phone }}</p><p>{{ s().sender.address }}, {{ labels.hub(s().sender.hub) }}</p></div>
+        <div><p class="text-[10px] font-bold text-slate-600">{{ i18n.x('Penerima', 'To') }}</p><p class="font-extrabold">{{ s().receiver.name }} · {{ s().receiver.phone }}</p><p>{{ s().receiver.address }}, {{ labels.hub(s().receiver.hub) }}</p></div>
+        <div><p class="text-[10px] font-bold text-slate-600">{{ i18n.x('Pengirim', 'From') }}</p><p class="font-semibold">{{ s().sender.name }} · {{ s().sender.phone }}</p><p>{{ s().sender.address }}, {{ labels.hub(s().sender.hub) }}</p></div>
       </div>
       <app-qr [text]="s().id" [size]="96" label="QR" />
     </div>

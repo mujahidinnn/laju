@@ -67,13 +67,13 @@ const PAGE = 12;
             <caption class="sr-only">{{ i18n.x('Kendaraan', 'Vehicles') }}</caption>
             <thead>
               <tr>
-                <th scope="col" [attr.aria-sort]="aria('plate')"><button type="button" class="inline-flex items-center gap-1 font-bold uppercase" (click)="sortBy('plate')">{{ i18n.x('Plat', 'Plate') }}<app-icon name="arrow-up-down" [size]="12" /></button></th>
+                <th scope="col" [attr.aria-sort]="aria('plate')"><button type="button" class="inline-flex items-center gap-1 font-bold" (click)="sortBy('plate')">{{ i18n.x('Plat', 'Plate') }}<app-icon name="arrow-up-down" [size]="12" /></button></th>
                 <th scope="col">Model</th>
-                <th scope="col" [attr.aria-sort]="aria('kind')"><button type="button" class="inline-flex items-center gap-1 font-bold uppercase" (click)="sortBy('kind')">{{ i18n.x('Jenis', 'Kind') }}<app-icon name="arrow-up-down" [size]="12" /></button></th>
-                <th scope="col" class="!text-end" [attr.aria-sort]="aria('capacity')"><button type="button" class="inline-flex items-center gap-1 font-bold uppercase" (click)="sortBy('capacity')">{{ i18n.x('Kapasitas', 'Capacity') }}<app-icon name="arrow-up-down" [size]="12" /></button></th>
+                <th scope="col" [attr.aria-sort]="aria('kind')"><button type="button" class="inline-flex items-center gap-1 font-bold" (click)="sortBy('kind')">{{ i18n.x('Jenis', 'Kind') }}<app-icon name="arrow-up-down" [size]="12" /></button></th>
+                <th scope="col" class="!text-end" [attr.aria-sort]="aria('capacity')"><button type="button" class="inline-flex items-center gap-1 font-bold" (click)="sortBy('capacity')">{{ i18n.x('Kapasitas', 'Capacity') }}<app-icon name="arrow-up-down" [size]="12" /></button></th>
                 <th scope="col">Hub</th><th scope="col">Status</th>
-                <th scope="col" class="!text-end" [attr.aria-sort]="aria('odometer')"><button type="button" class="inline-flex items-center gap-1 font-bold uppercase" (click)="sortBy('odometer')">{{ i18n.x('Odometer', 'Odometer') }}<app-icon name="arrow-up-down" [size]="12" /></button></th>
-                <th scope="col" [attr.aria-sort]="aria('service')"><button type="button" class="inline-flex items-center gap-1 font-bold uppercase" (click)="sortBy('service')">{{ i18n.x('Servis berikut', 'Next service') }}<app-icon name="arrow-up-down" [size]="12" /></button></th>
+                <th scope="col" class="!text-end" [attr.aria-sort]="aria('odometer')"><button type="button" class="inline-flex items-center gap-1 font-bold" (click)="sortBy('odometer')">{{ i18n.x('Odometer', 'Odometer') }}<app-icon name="arrow-up-down" [size]="12" /></button></th>
+                <th scope="col" [attr.aria-sort]="aria('service')"><button type="button" class="inline-flex items-center gap-1 font-bold" (click)="sortBy('service')">{{ i18n.x('Servis berikut', 'Next service') }}<app-icon name="arrow-up-down" [size]="12" /></button></th>
                 <th scope="col">{{ i18n.x('Dipakai oleh', 'Used by') }}</th>
               </tr>
             </thead>

@@ -80,7 +80,7 @@ export type PayGroup = FormGroup<{
 
       <div class="grid gap-4 sm:grid-cols-2">
         <app-fld [label]="i18n.x('Kode promo', 'Promo code')" forId="pay-promo" [control]="group().controls.promo" [required]="false" [hint]="i18n.x('Coba LAJU10 atau HEMAT15 (Reguler).', 'Try LAJU10 or HEMAT15 (Regular).')">
-          <input id="pay-promo" class="field uppercase" formControlName="promo" autocomplete="off" />
+          <input id="pay-promo" class="field" formControlName="promo" autocomplete="off" />
         </app-fld>
         <app-fld [label]="i18n.x('Catatan internal', 'Internal note')" forId="pay-note" [control]="group().controls.note" [required]="false">
           <input id="pay-note" class="field" formControlName="note" maxlength="140" autocomplete="off" />

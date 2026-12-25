@@ -13,7 +13,7 @@ import { Icon } from './icon';
     }
     @if (pwa.updateReady()) {
       <div class="fixed inset-x-3 bottom-20 z-[65] mx-auto flex max-w-md items-center gap-3 rounded-2xl border border-line bg-surface p-3 shadow-card sm:bottom-4" role="status">
-        <app-icon name="sparkles" [size]="20" class="text-accent" />
+        <app-icon name="sparkles" [size]="20" class="text-accent-ink" />
         <p class="flex-1 text-sm font-semibold">{{ i18n.x('Versi baru Laju tersedia.', 'A new version of Laju is available.') }}</p>
         <button type="button" class="btn-primary btn-sm" (click)="pwa.reload()">{{ i18n.x('Muat ulang', 'Reload') }}</button>
       </div>

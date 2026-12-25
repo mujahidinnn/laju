@@ -70,7 +70,7 @@ const HUB_IDS = new Set<string>(HUBS.map((h) => h.id));
           </div>
           <div>
             <label class="label" for="r-promo">{{ i18n.x('Kode promo (opsional)', 'Promo code (optional)') }}</label>
-            <input id="r-promo" class="field mono uppercase" formControlName="promo" autocomplete="off" placeholder="LAJU10" [attr.aria-describedby]="'r-promo-h'" />
+            <input id="r-promo" class="field mono" formControlName="promo" autocomplete="off" placeholder="LAJU10" [attr.aria-describedby]="'r-promo-h'" />
             <p id="r-promo-h" class="mt-1 text-xs" [class]="promoState() === 'unknown' ? 'font-semibold text-bad' : promoState() === 'ok' ? 'font-semibold text-ok' : 'text-muted'">
               @switch (promoState()) {
                 @case ('ok') { {{ i18n.x('Kode dipakai. HEMAT15 hanya untuk Reguler.', 'Code applied. HEMAT15 only works on Regular.') }} }
@@ -86,9 +86,9 @@ const HUB_IDS = new Set<string>(HUBS.map((h) => h.id));
             <h2 id="w-title" class="text-lg">{{ i18n.x('Berat tertagih', 'Chargeable weight') }}</h2>
             @if (calc(); as c) {
               <div class="mt-3 grid gap-3 sm:grid-cols-3">
-                <div class="rounded-xl bg-sunken p-3"><p class="text-xs font-bold uppercase text-muted">{{ i18n.x('Aktual', 'Actual') }}</p><p class="text-xl font-extrabold">{{ i18n.kg(c.actual) }}</p></div>
-                <div class="rounded-xl bg-sunken p-3"><p class="text-xs font-bold uppercase text-muted">{{ i18n.x('Volumetrik', 'Volumetric') }}</p><p class="text-xl font-extrabold">{{ i18n.kg(c.vol) }}</p><p class="text-xs text-muted">{{ c.l }}×{{ c.w }}×{{ c.h }} ÷ 6.000</p></div>
-                <div class="rounded-xl bg-brand-soft p-3"><p class="text-xs font-bold uppercase text-brand">{{ i18n.x('Dipakai', 'Used') }}</p><p class="text-xl font-extrabold">{{ i18n.kg(c.used) }}</p><p class="text-xs text-muted">{{ c.vol > c.actual ? i18n.x('volumetrik lebih besar', 'volumetric is larger') : i18n.x('berat aktual lebih besar', 'actual weight is larger') }}</p></div>
+                <div class="rounded-xl bg-sunken p-3"><p class="text-xs font-bold text-muted">{{ i18n.x('Aktual', 'Actual') }}</p><p class="text-xl font-extrabold">{{ i18n.kg(c.actual) }}</p></div>
+                <div class="rounded-xl bg-sunken p-3"><p class="text-xs font-bold text-muted">{{ i18n.x('Volumetrik', 'Volumetric') }}</p><p class="text-xl font-extrabold">{{ i18n.kg(c.vol) }}</p><p class="text-xs text-muted">{{ c.l }}×{{ c.w }}×{{ c.h }} ÷ 6.000</p></div>
+                <div class="rounded-xl bg-brand-soft p-3"><p class="text-xs font-bold text-brand">{{ i18n.x('Dipakai', 'Used') }}</p><p class="text-xl font-extrabold">{{ i18n.kg(c.used) }}</p><p class="text-xs text-muted">{{ c.vol > c.actual ? i18n.x('volumetrik lebih besar', 'volumetric is larger') : i18n.x('berat aktual lebih besar', 'actual weight is larger') }}</p></div>
               </div>
               <p class="mt-3 text-sm text-muted">{{ i18n.x('Yang lebih besar dibulatkan ke atas. Cargo memiliki tagihan minimum ' + minCargo + ' kg.', 'The larger one is rounded up. Cargo has a ' + minCargo + ' kg minimum charge.') }}</p>
               <p class="mt-1 text-sm font-semibold">{{ labels.hub(c.from) }} → {{ labels.hub(c.to) }}: {{ i18n.x('zona', 'zone') }} Z{{ c.zone }}, {{ c.zone === 0 ? i18n.x('dalam satu kota', 'within one city') : '≈ ' + i18n.km(c.km) }}</p>
@@ -104,7 +104,7 @@ const HUB_IDS = new Set<string>(HUBS.map((h) => h.id));
                 <li class="card card-pad flex flex-col" [class.border-accent]="best().cheapest === o.service && o.fee">
                   <div class="flex items-start justify-between gap-2">
                     <div class="flex items-center gap-2.5">
-                      <span class="grid h-10 w-10 place-items-center rounded-xl bg-brand-soft text-brand"><app-icon [name]="icon(o.service)" [size]="20" /></span>
+                      <span class="grid h-10 w-10 place-items-center rounded-xl text-brand"><app-icon [name]="icon(o.service)" [size]="20" /></span>
                       <div><h3 class="text-lg leading-tight">{{ labels.service(o.service) }}</h3><p class="text-xs text-muted">{{ labels.serviceTagline(o.service) }}</p></div>
                     </div>
                     <div class="flex flex-col items-end gap-1">

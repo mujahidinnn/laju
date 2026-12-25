@@ -25,7 +25,10 @@ async function seed(page: Page): Promise<Seed> {
   const info = await page.evaluate(() => {
     const w = JSON.parse(localStorage.getItem('laju.world.v1')!);
     const done = w.shipments.filter((s: { status: string }) => s.status === 'delivered');
-    return { courierId: w.couriers[0].id as string, ids: done.slice(0, 3).map((s: { id: string }) => s.id) as string[] };
+    const busy = new Set<string>();
+    for (const s of w.shipments) if (s.status !== 'delivered' && s.status !== 'returned' && s.status !== 'cancelled') { if (s.pickupCourierId) busy.add(s.pickupCourierId); if (s.deliveryCourierId) busy.add(s.deliveryCourierId); }
+    const free = w.couriers.find((c: { id: string }) => !busy.has(c.id)) ?? w.couriers[0];
+    return { courierId: free.id as string, ids: done.slice(0, 3).map((s: { id: string }) => s.id) as string[] };
   });
   await page.addInitScript((i) => {
     if (sessionStorage.getItem('seeded')) return;

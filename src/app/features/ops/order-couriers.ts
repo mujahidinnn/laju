@@ -20,7 +20,7 @@ import { Icon } from '../../shared/components/icon';
         <div class="mt-3 flex items-center gap-3 rounded-xl bg-sunken p-3">
           <app-avatar [name]="c.courier.name" [hue]="c.courier.hue" [size]="36" />
           <div class="min-w-0 flex-1">
-            <p class="text-xs font-bold uppercase tracking-wide text-muted">{{ c.role === 'pickup' ? i18n.x('Kurir jemput', 'Pickup courier') : i18n.x('Kurir antar', 'Delivery courier') }}</p>
+            <p class="text-xs font-bold text-muted">{{ c.role === 'pickup' ? i18n.x('Kurir jemput', 'Pickup courier') : i18n.x('Kurir antar', 'Delivery courier') }}</p>
             <p class="truncate font-bold">{{ c.courier.name }}</p>
             <p class="text-xs text-muted">{{ labels.courierStatus(c.courier.status) }} · {{ c.courier.phone }}</p>
           </div>

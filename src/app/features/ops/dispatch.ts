@@ -34,9 +34,9 @@ import { Switch, courierTone, slaMinutes, vehicleIcon } from './ops-ui';
 
     <section class="mt-4" [attr.aria-label]="i18n.x('Filter hub', 'Hub filter')">
       <div class="flex flex-wrap items-center gap-1.5">
-        <button type="button" class="btn-sm rounded-full border px-3 py-1 text-xs font-bold" [class]="hubs().size === 0 ? 'border-brand bg-brand text-brand-on' : 'border-line bg-surface text-ink hover:bg-sunken'" [attr.aria-pressed]="hubs().size === 0" (click)="hubs.set(new())">{{ i18n.x('Semua hub', 'All hubs') }}</button>
+        <button type="button" class="btn-sm rounded border px-3 py-1 text-xs font-bold" [class]="hubs().size === 0 ? 'border-brand bg-brand text-brand-on' : 'border-line bg-surface text-ink hover:bg-sunken'" [attr.aria-pressed]="hubs().size === 0" (click)="hubs.set(new())">{{ i18n.x('Semua hub', 'All hubs') }}</button>
         @for (h of hubChips(); track h.id) {
-          <button type="button" class="rounded-full border px-3 py-1 text-xs font-bold" [class]="hubs().has(h.id) ? 'border-brand bg-brand text-brand-on' : 'border-line bg-surface text-ink hover:bg-sunken'" [attr.aria-pressed]="hubs().has(h.id)" (click)="toggleHub(h.id)">
+          <button type="button" class="rounded border px-3 py-1 text-xs font-bold" [class]="hubs().has(h.id) ? 'border-brand bg-brand text-brand-on' : 'border-line bg-surface text-ink hover:bg-sunken'" [attr.aria-pressed]="hubs().has(h.id)" (click)="toggleHub(h.id)">
             {{ labels.hub(h.id) }}@if (h.n) { <span class="ms-1 opacity-80">({{ h.n }})</span> }
           </button>
         }

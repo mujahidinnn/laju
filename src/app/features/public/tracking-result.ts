@@ -22,7 +22,7 @@ import { Timeline } from '../../shared/components/timeline';
         <div class="flex flex-wrap items-start justify-between gap-4">
           <div class="min-w-0">
             <h2 [id]="'res-' + s().id" class="mono break-all text-2xl sm:text-3xl">{{ s().id }}</h2>
-            <p class="mt-1 flex flex-wrap items-center gap-x-2 text-lg font-bold">{{ labels.hub(s().sender.hub) }} <app-icon name="arrow-right" [size]="18" class="text-accent" /> {{ labels.hub(s().receiver.hub) }}<span class="chip-neutral">{{ labels.service(s().service) }}</span></p>
+            <p class="mt-1 flex flex-wrap items-center gap-x-2 text-lg font-bold">{{ labels.hub(s().sender.hub) }} <app-icon name="arrow-right" [size]="18" class="text-accent-ink" /> {{ labels.hub(s().receiver.hub) }}<span class="chip-neutral">{{ labels.service(s().service) }}</span></p>
           </div>
           <div class="flex flex-col items-start gap-2 sm:items-end">
             <span class="text-lg"><app-status-chip [status]="s().status" /></span>

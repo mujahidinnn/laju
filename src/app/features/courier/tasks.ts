@@ -27,7 +27,7 @@ import { PausedNote } from './paused-note';
       <section class="card card-pad mt-3" [attr.aria-label]="i18n.x('Status shift', 'Shift status')">
         <div class="flex items-center justify-between gap-3">
           <div class="min-w-0">
-            <p class="text-xs font-bold uppercase tracking-wide text-muted">{{ i18n.x('Status', 'Status') }}</p>
+            <p class="text-xs font-bold text-muted">{{ i18n.x('Status', 'Status') }}</p>
             <p class="flex items-center gap-2 font-extrabold" aria-live="polite">
               <span class="h-2.5 w-2.5 rounded-full" [class]="c.status === 'offline' ? 'bg-muted' : 'bg-ok'"></span>{{ labels.courierStatus(c.status) }}
             </p>
@@ -58,7 +58,7 @@ import { PausedNote } from './paused-note';
       @if (carried() > 0) {
         <section class="card card-pad mt-3 border-accent" [attr.aria-label]="i18n.x('Setor ke hub', 'Drop at hub')">
           <div class="flex items-start gap-3">
-            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent"><app-icon name="warehouse" [size]="20" /></span>
+            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-accent-ink"><app-icon name="warehouse" [size]="20" /></span>
             <div class="min-w-0 flex-1">
               <h2 class="text-base">{{ i18n.x(carried() + ' paket untuk disetor ke hub', carried() + (carried() === 1 ? ' parcel' : ' parcels') + ' to drop at hub') }}</h2>
               <p class="text-sm text-muted">{{ i18n.x('Hub ' + labels.hub(c.hub), labels.hub(c.hub) + ' hub') }}</p>

@@ -26,7 +26,7 @@ type Outcome = 'pickup' | 'delivered' | 'failed';
 
     @if (outcome(); as o) {
       <section class="card card-pad text-center" aria-live="polite">
-        <span class="mx-auto grid h-14 w-14 place-items-center rounded-full" [class]="o === 'failed' ? 'bg-bad-soft text-bad' : 'bg-ok-soft text-ok'"><app-icon [name]="o === 'failed' ? 'package-x' : 'package-check'" [size]="28" /></span>
+        <span class="mx-auto grid h-14 w-14 place-items-center rounded-full" [class]="o === 'failed' ? 'text-bad' : 'text-ok'"><app-icon [name]="o === 'failed' ? 'package-x' : 'package-check'" [size]="28" /></span>
         <h1 class="mt-3 text-xl">{{ o === 'pickup' ? i18n.x('Penjemputan selesai', 'Pickup confirmed') : o === 'delivered' ? i18n.x('Paket terkirim', 'Parcel delivered') : i18n.x('Gagal antar dilaporkan', 'Failed delivery reported') }}</h1>
         <p class="mono mt-1 text-sm text-muted">{{ resi() }}</p>
         <p class="mt-2 text-sm text-muted">
@@ -44,7 +44,7 @@ type Outcome = 'pickup' | 'delivered' | 'failed';
       </section>
     } @else if (!task() || !me()) {
       <section class="card card-pad text-center">
-        <span class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-warn-soft text-warn"><app-icon name="circle-alert" [size]="28" /></span>
+        <span class="mx-auto grid h-14 w-14 place-items-center rounded-full text-warn"><app-icon name="circle-alert" [size]="28" /></span>
         <h1 class="mt-3 text-xl">{{ i18n.x('Tugas tidak tersedia lagi', 'Task no longer available') }}</h1>
         <p class="mono mt-1 text-sm text-muted">{{ resi() }}</p>
         <p class="mt-2 text-sm text-muted">{{ i18n.x('Tugas ini sudah selesai, dibatalkan, atau dialihkan operator ke kurir lain. Tidak ada yang hilang: cek daftar tugasmu.', 'This task was finished, cancelled, or reassigned by the operator. Nothing is lost: check your task list.') }}</p>
@@ -70,7 +70,7 @@ type Outcome = 'pickup' | 'delivered' | 'failed';
       </ol>
 
       <section class="card card-pad" [attr.aria-label]="t.kind === 'pickup' ? i18n.x('Pengirim', 'Sender') : i18n.x('Penerima', 'Recipient')">
-        <p class="text-xs font-bold uppercase tracking-wide text-muted">{{ t.kind === 'pickup' ? i18n.x('Pengirim', 'Sender') : i18n.x('Penerima', 'Recipient') }}</p>
+        <p class="text-xs font-bold text-muted">{{ t.kind === 'pickup' ? i18n.x('Pengirim', 'Sender') : i18n.x('Penerima', 'Recipient') }}</p>
         <p class="text-lg font-extrabold">{{ place().name }}</p>
         <p class="text-sm text-muted">{{ place().address }}</p>
         <p class="mt-2 text-sm font-semibold">{{ place().phone }}</p>
@@ -81,14 +81,14 @@ type Outcome = 'pickup' | 'delivered' | 'failed';
       </section>
 
       <section class="card card-pad mt-3" [attr.aria-label]="i18n.x('Paket', 'Parcel')">
-        <p class="text-xs font-bold uppercase tracking-wide text-muted">{{ i18n.x('Paket', 'Parcel') }}</p>
+        <p class="text-xs font-bold text-muted">{{ i18n.x('Paket', 'Parcel') }}</p>
         <p class="font-bold">{{ t.shipment.parcel.description }}</p>
         <p class="text-sm text-muted">{{ labels.parcelKind(t.shipment.parcel.kind) }} · {{ i18n.kg(t.shipment.parcel.weightKg) }} · {{ t.shipment.parcel.lengthCm }}×{{ t.shipment.parcel.widthCm }}×{{ t.shipment.parcel.heightCm }} cm</p>
         @if (t.shipment.parcel.kind === 'fragile') {
           <p class="mt-2 flex items-center gap-2 rounded-xl bg-warn-soft px-3 py-2 text-sm font-bold text-warn"><app-icon name="triangle-alert" [size]="16" />{{ i18n.x('Mudah pecah: tangani dengan hati-hati.', 'Fragile: handle with care.') }}</p>
         }
         @if (t.kind === 'delivery' && t.shipment.codIdr > 0) {
-          <p class="mt-2 flex items-center gap-2 rounded-xl bg-accent-soft px-3 py-2 text-sm font-bold text-accent"><app-icon name="banknote" [size]="16" />{{ i18n.x('Tagih tunai ', 'Collect cash ') }}{{ i18n.idr(t.shipment.codIdr) }}</p>
+          <p class="mt-2 flex items-center gap-2 rounded-xl bg-accent-soft px-3 py-2 text-sm font-bold text-accent-ink"><app-icon name="banknote" [size]="16" />{{ i18n.x('Tagih tunai ', 'Collect cash ') }}{{ i18n.idr(t.shipment.codIdr) }}</p>
         }
       </section>
 

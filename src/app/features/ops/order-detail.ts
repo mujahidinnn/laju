@@ -66,10 +66,10 @@ const fromLocalInput = (v: string) => Date.parse(v + ':00+07:00');
             <h2 id="fail-h" class="flex items-center gap-2 text-lg text-bad"><app-icon name="package-x" [size]="20" />{{ i18n.x('Pengantaran gagal', 'Delivery failed') }}</h2>
             @if (s.exception; as ex) {
               <dl class="mt-2 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-3">
-                <div><dt class="text-xs font-bold uppercase text-muted">{{ i18n.x('Alasan', 'Reason') }}</dt><dd class="font-bold">{{ labels.failReason(ex.reason) }}</dd></div>
-                <div><dt class="text-xs font-bold uppercase text-muted">{{ i18n.x('Percobaan', 'Attempts') }}</dt><dd class="font-bold">{{ s.attempts }} / 3</dd></div>
-                <div><dt class="text-xs font-bold uppercase text-muted">{{ i18n.x('Waktu', 'When') }}</dt><dd class="font-bold">{{ i18n.dateTime(ex.at) }}</dd></div>
-                @if (ex.note) { <div class="sm:col-span-3"><dt class="text-xs font-bold uppercase text-muted">{{ i18n.x('Catatan kurir', 'Courier note') }}</dt><dd>“{{ ex.note }}”</dd></div> }
+                <div><dt class="text-xs font-bold text-muted">{{ i18n.x('Alasan', 'Reason') }}</dt><dd class="font-bold">{{ labels.failReason(ex.reason) }}</dd></div>
+                <div><dt class="text-xs font-bold text-muted">{{ i18n.x('Percobaan', 'Attempts') }}</dt><dd class="font-bold">{{ s.attempts }} / 3</dd></div>
+                <div><dt class="text-xs font-bold text-muted">{{ i18n.x('Waktu', 'When') }}</dt><dd class="font-bold">{{ i18n.dateTime(ex.at) }}</dd></div>
+                @if (ex.note) { <div class="sm:col-span-3"><dt class="text-xs font-bold text-muted">{{ i18n.x('Catatan kurir', 'Courier note') }}</dt><dd>“{{ ex.note }}”</dd></div> }
               </dl>
             }
             <div class="mt-3 flex flex-wrap gap-2">
@@ -103,10 +103,10 @@ const fromLocalInput = (v: string) => Date.parse(v + ':00+07:00');
                 <h2 id="pod-h" class="mb-3 flex items-center gap-2 text-lg"><app-icon name="package-check" [size]="20" class="text-ok" />{{ i18n.x('Bukti serah terima', 'Proof of delivery') }}</h2>
                 <div class="grid gap-4 sm:grid-cols-2">
                   <dl class="space-y-2 text-sm">
-                    <div><dt class="text-xs font-bold uppercase text-muted">{{ i18n.x('Penerima', 'Received by') }}</dt><dd class="font-bold">{{ pod.recipient }}</dd></div>
-                    <div><dt class="text-xs font-bold uppercase text-muted">{{ i18n.x('Hubungan', 'Relation') }}</dt><dd>{{ labels.relation(pod.relation) }}</dd></div>
-                    <div><dt class="text-xs font-bold uppercase text-muted">{{ i18n.x('Waktu', 'Time') }}</dt><dd>{{ i18n.dateTime(pod.at) }}</dd></div>
-                    @if (pod.codCollected) { <div><dt class="text-xs font-bold uppercase text-muted">{{ i18n.x('COD diterima', 'COD collected') }}</dt><dd class="font-bold">{{ i18n.idr(pod.codCollected) }}</dd></div> }
+                    <div><dt class="text-xs font-bold text-muted">{{ i18n.x('Penerima', 'Received by') }}</dt><dd class="font-bold">{{ pod.recipient }}</dd></div>
+                    <div><dt class="text-xs font-bold text-muted">{{ i18n.x('Hubungan', 'Relation') }}</dt><dd>{{ labels.relation(pod.relation) }}</dd></div>
+                    <div><dt class="text-xs font-bold text-muted">{{ i18n.x('Waktu', 'Time') }}</dt><dd>{{ i18n.dateTime(pod.at) }}</dd></div>
+                    @if (pod.codCollected) { <div><dt class="text-xs font-bold text-muted">{{ i18n.x('COD diterima', 'COD collected') }}</dt><dd class="font-bold">{{ i18n.idr(pod.codCollected) }}</dd></div> }
                   </dl>
                   <div class="space-y-3">
                     <app-signature [path]="pod.signature" [label]="i18n.x('Tanda tangan ' + pod.recipient, 'Signature of ' + pod.recipient)" />

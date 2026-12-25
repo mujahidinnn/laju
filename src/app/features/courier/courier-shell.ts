@@ -15,7 +15,7 @@ import { LangSwitch, ThemeToggle } from '../../shared/components/prefs';
   template: `
     <button type="button" class="btn-primary sr-only z-[80] focus:not-sr-only focus:fixed focus:start-2 focus:top-2" (click)="main.focus()">{{ i18n.x('Lompat ke konten', 'Skip to content') }}</button>
     <div class="mx-auto flex min-h-screen max-w-md flex-col bg-canvas sm:my-0 sm:border-x sm:border-line">
-      <header class="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur">
+      <header class="sticky top-0 z-40 border-b border-line bg-surface">
         <div class="flex items-center gap-3 px-4 py-3">
           @if (me(); as c) {
             <app-avatar [name]="c.name" [hue]="c.hue" [size]="38" />
@@ -35,7 +35,7 @@ import { LangSwitch, ThemeToggle } from '../../shared/components/prefs';
             <li>
               <a [routerLink]="n.to" routerLinkActive="text-brand" #rla="routerLinkActive" [attr.aria-current]="rla.isActive ? 'page' : null" class="relative flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs font-bold text-muted">
                 <app-icon [name]="n.icon" [size]="22" />{{ n.label }}
-                @if (n.badge) { <span class="absolute end-[28%] top-1.5 rounded-full bg-accent px-1.5 text-[10px] font-extrabold text-accent-on">{{ n.badge }}</span> }
+                @if (n.badge) { <span class="absolute end-[28%] top-1.5 rounded-sm bg-accent px-1.5 text-[10px] font-extrabold text-accent-on">{{ n.badge }}</span> }
               </a>
             </li>
           }

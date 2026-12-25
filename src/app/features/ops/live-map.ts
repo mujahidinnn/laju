@@ -79,7 +79,7 @@ interface DRow {
             @for (it of list(); track it.id) {
               <li>
                 <button type="button" class="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-start text-sm hover:bg-sunken" [class.bg-brand-soft]="selected() === it.id" [attr.aria-pressed]="selected() === it.id" (click)="selected.set(it.id)">
-                  @if (it.courier) { <app-avatar [name]="it.courier.name" [hue]="it.courier.hue" [size]="28" /> } @else { <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-accent-soft text-accent"><app-icon [name]="it.icon" [size]="14" /></span> }
+                  @if (it.courier) { <app-avatar [name]="it.courier.name" [hue]="it.courier.hue" [size]="28" /> } @else { <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-accent-soft text-accent-ink"><app-icon [name]="it.icon" [size]="14" /></span> }
                   <span class="min-w-0 flex-1"><span class="block truncate font-bold">{{ it.title }}</span><span class="block truncate text-xs text-muted">{{ it.sub }}</span></span>
                   <span [class]="'chip-' + it.tone">{{ it.status }}</span>
                 </button>

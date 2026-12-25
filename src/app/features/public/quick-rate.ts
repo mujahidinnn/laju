@@ -16,7 +16,7 @@ import { buildOffers, daysText, pickBest } from './rate-utils';
   imports: [ReactiveFormsModule, RouterLink, Icon],
   host: { class: 'card card-pad block' },
   template: `
-    <h2 class="flex items-center gap-2 text-lg"><app-icon name="tag" [size]="18" class="text-accent" />{{ i18n.x('Cek ongkir cepat', 'Quick rate check') }}</h2>
+    <h2 class="flex items-center gap-2 text-lg"><app-icon name="tag" [size]="18" class="text-accent-ink" />{{ i18n.x('Cek ongkir cepat', 'Quick rate check') }}</h2>
     <form [formGroup]="form" class="mt-3 grid grid-cols-2 gap-3" novalidate>
       <div>
         <label class="label" for="qr-from">{{ i18n.x('Asal', 'From') }}</label>
@@ -35,11 +35,11 @@ import { buildOffers, daysText, pickBest } from './rate-utils';
     <div class="mt-4 space-y-2" aria-live="polite">
       @if (best(); as b) {
         <div class="flex items-center justify-between gap-3 rounded-xl bg-ok-soft px-3 py-2.5">
-          <div><p class="text-xs font-bold uppercase tracking-wide text-ok">{{ i18n.x('Termurah', 'Cheapest') }} · {{ labels.service(b.cheap.service) }}</p><p class="text-xs text-muted">{{ days(b.cheap.days) }}</p></div>
+          <div><p class="text-xs font-bold text-ok">{{ i18n.x('Termurah', 'Cheapest') }} · {{ labels.service(b.cheap.service) }}</p><p class="text-xs text-muted">{{ days(b.cheap.days) }}</p></div>
           <p class="text-lg font-extrabold tabular-nums">{{ i18n.idr(b.cheap.fee!.total) }}</p>
         </div>
         <div class="flex items-center justify-between gap-3 rounded-xl bg-accent-soft px-3 py-2.5">
-          <div><p class="text-xs font-bold uppercase tracking-wide text-accent">{{ i18n.x('Tercepat', 'Fastest') }} · {{ labels.service(b.fast.service) }}</p><p class="text-xs text-muted">{{ days(b.fast.days) }}</p></div>
+          <div><p class="text-xs font-bold text-accent-ink">{{ i18n.x('Tercepat', 'Fastest') }} · {{ labels.service(b.fast.service) }}</p><p class="text-xs text-muted">{{ days(b.fast.days) }}</p></div>
           <p class="text-lg font-extrabold tabular-nums">{{ i18n.idr(b.fast.fee!.total) }}</p>
         </div>
       } @else {

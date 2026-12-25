@@ -30,7 +30,7 @@ export function resiListValidator(c: AbstractControl<string>): ValidationErrors 
       <div class="flex flex-col gap-2 sm:flex-row">
         <div class="relative flex-1">
           <app-icon name="package-search" [size]="18" class="pointer-events-none absolute start-3.5 top-1/2 -translate-y-1/2 text-muted" />
-          <input [id]="id" class="field mono ps-11 uppercase" [formControl]="ctrl" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="LJ2612250017" [attr.aria-invalid]="showError() ? 'true' : null" [attr.aria-describedby]="showError() ? id + '-err' : id + '-hint'" (blur)="touched = true" />
+          <input [id]="id" class="field mono ps-11" [formControl]="ctrl" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="LJ2612250017" [attr.aria-invalid]="showError() ? 'true' : null" [attr.aria-describedby]="showError() ? id + '-err' : id + '-hint'" (blur)="touched = true" />
         </div>
         <button type="submit" class="btn-accent sm:min-w-32"><app-icon name="search" [size]="16" />{{ i18n.x('Lacak', 'Track') }}</button>
       </div>
@@ -42,7 +42,7 @@ export function resiListValidator(c: AbstractControl<string>): ValidationErrors 
     </form>
     @if (examples() && chips().length) {
       <div class="mt-4">
-        <p class="text-xs font-bold uppercase tracking-wide text-muted" [id]="id + '-ex'">{{ i18n.x('Coba contoh dari jaringan yang sedang berjalan', 'Try an example from the live network') }}</p>
+        <p class="text-xs font-bold text-muted" [id]="id + '-ex'">{{ i18n.x('Coba contoh dari jaringan yang sedang berjalan', 'Try an example from the live network') }}</p>
         <ul class="mt-2 flex flex-wrap gap-2" [attr.aria-labelledby]="id + '-ex'">
           @for (c of chips(); track c.id) {
             <li>

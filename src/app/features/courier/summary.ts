@@ -45,7 +45,7 @@ import { DoneKind, todayDone } from './courier-utils';
           <ul class="card divide-y divide-line">
             @for (d of done(); track d.shipment.id + d.kind + d.at) {
               <li class="flex items-center gap-3 px-4 py-3">
-                <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl" [class]="d.kind === 'failed' ? 'bg-bad-soft text-bad' : d.kind === 'delivered' ? 'bg-ok-soft text-ok' : 'bg-info-soft text-info'"><app-icon [name]="d.kind === 'failed' ? 'package-x' : d.kind === 'delivered' ? 'package-check' : 'package-open'" [size]="18" /></span>
+                <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl" [class]="d.kind === 'failed' ? 'text-bad' : d.kind === 'delivered' ? 'text-ok' : 'text-info'"><app-icon [name]="d.kind === 'failed' ? 'package-x' : d.kind === 'delivered' ? 'package-check' : 'package-open'" [size]="18" /></span>
                 <div class="min-w-0 flex-1">
                   <p class="truncate font-bold">{{ d.kind === 'pickup' ? d.shipment.sender.name : d.shipment.receiver.name }}</p>
                   <p class="mono truncate text-xs text-muted">{{ d.shipment.id }}</p>

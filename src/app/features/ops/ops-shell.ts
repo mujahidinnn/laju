@@ -29,9 +29,9 @@ interface NavItem {
           </a>
           <nav class="flex-1 space-y-0.5 overflow-y-auto p-3" [attr.aria-label]="i18n.x('Navigasi operator', 'Operator navigation')">
             @for (n of items(); track n.to) {
-              <a [routerLink]="n.to" routerLinkActive="bg-brand-soft text-brand" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-bold text-muted hover:bg-sunken hover:text-ink">
+              <a [routerLink]="n.to" routerLinkActive="!bg-accent !text-accent-on" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-bold text-muted hover:bg-sunken hover:text-ink">
                 <app-icon [name]="n.icon" [size]="18" /><span class="flex-1">{{ n.label }}</span>
-                @if (n.badge) { <span class="chip-accent rounded-full bg-accent px-2 py-0.5 text-[11px] font-extrabold text-accent-on">{{ n.badge }}</span> }
+                @if (n.badge) { <span class="rounded-sm bg-ink px-1.5 py-0.5 text-[11px] font-extrabold text-canvas">{{ n.badge }}</span> }
               </a>
             }
           </nav>
@@ -43,7 +43,7 @@ interface NavItem {
       </aside>
 
       <div class="min-w-0">
-        <header class="no-print sticky top-0 z-40 border-b border-line bg-surface/90 backdrop-blur">
+        <header class="no-print sticky top-0 z-40 border-b border-line bg-surface">
           <div class="flex min-h-16 items-center gap-3 px-4 sm:px-6">
             <a routerLink="/ops/dashboard" class="flex items-center gap-2 lg:hidden" aria-label="Laju"><app-logo [size]="28" /></a>
             <app-sim-controls class="ms-auto" />
@@ -53,8 +53,8 @@ interface NavItem {
           </div>
           <nav class="flex gap-1 overflow-x-auto px-3 pb-2 lg:hidden" [attr.aria-label]="i18n.x('Navigasi operator (ponsel)', 'Operator navigation (mobile)')">
             @for (n of items(); track n.to) {
-              <a [routerLink]="n.to" routerLinkActive="bg-brand-soft text-brand" class="flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-bold text-muted">
-                <app-icon [name]="n.icon" [size]="15" />{{ n.label }}@if (n.badge) { <span class="rounded-full bg-accent px-1.5 text-[11px] font-extrabold text-accent-on">{{ n.badge }}</span> }
+              <a [routerLink]="n.to" routerLinkActive="!bg-accent !text-accent-on" class="flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-bold text-muted">
+                <app-icon [name]="n.icon" [size]="15" />{{ n.label }}@if (n.badge) { <span class="rounded-sm bg-ink px-1.5 text-[11px] font-extrabold text-canvas">{{ n.badge }}</span> }
               </a>
             }
           </nav>

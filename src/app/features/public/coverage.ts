@@ -52,7 +52,7 @@ const AIR_KM = 600;
 
       <ul class="mt-4 grid gap-2 text-sm sm:grid-cols-2 lg:grid-cols-3" [attr.aria-label]="i18n.x('Legenda zona', 'Zone legend')">
         @for (z of legend; track z.z) { <li class="flex items-center gap-2"><span class="chip-brand w-9 justify-center">Z{{ z.z }}</span><span class="text-muted">{{ i18n.x(z.id, z.en) }}</span></li> }
-        <li class="flex items-center gap-2 sm:col-span-2 lg:col-span-3"><app-icon name="plane" [size]="16" class="text-accent" /><span>{{ i18n.x('Express memakai pesawat untuk jarak 600 km atau lebih (ikon pesawat pada sel). Reguler selalu lewat darat.', 'Express flies for distances of 600 km or more (plane icon on the cell). Regular always goes by road.') }}</span></li>
+        <li class="flex items-center gap-2 sm:col-span-2 lg:col-span-3"><app-icon name="plane" [size]="16" class="text-accent-ink" /><span>{{ i18n.x('Express memakai pesawat untuk jarak 600 km atau lebih (ikon pesawat pada sel). Reguler selalu lewat darat.', 'Express flies for distances of 600 km or more (plane icon on the cell). Regular always goes by road.') }}</span></li>
       </ul>
 
       <div class="mt-4 overflow-auto rounded-2xl border border-line bg-surface" tabindex="0" role="region" [attr.aria-label]="i18n.x('Matriks waktu tempuh antarhub, dapat digulir', 'Hub-to-hub transit time matrix, scrollable')" style="max-height: 80vh">
@@ -73,7 +73,7 @@ const AIR_KM = 600;
                     @if (c.zone === 0) { <span class="font-extrabold text-muted">Z0</span> }
                     @else { <span class="font-extrabold">Z{{ c.zone }}</span> }
                     <span class="block tabular-nums">R {{ c.regular }}</span>
-                    <span class="flex items-center justify-center gap-0.5 tabular-nums">E {{ c.express }}@if (c.air) { <app-icon name="plane" [size]="11" class="text-accent" /> }</span>
+                    <span class="flex items-center justify-center gap-0.5 tabular-nums">E {{ c.express }}@if (c.air) { <app-icon name="plane" [size]="11" class="text-accent-ink" /> }</span>
                   </td>
                 }
               </tr>

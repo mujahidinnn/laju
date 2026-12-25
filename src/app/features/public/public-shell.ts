@@ -11,14 +11,14 @@ import { LangSwitch, ThemeToggle } from '../../shared/components/prefs';
   imports: [RouterOutlet, RouterLink, RouterLinkActive, Icon, Logo, LangSwitch, ThemeToggle],
   template: `
     <button type="button" class="btn-primary sr-only z-[80] focus:not-sr-only focus:fixed focus:start-2 focus:top-2" (click)="main.focus()">{{ i18n.x('Lompat ke konten', 'Skip to content') }}</button>
-    <header class="sticky top-0 z-40 border-b border-line bg-surface/90 backdrop-blur no-print">
+    <header class="sticky top-0 z-40 border-b border-line bg-surface no-print">
       <div class="page flex min-h-16 items-center gap-3">
-        <a routerLink="/" class="flex items-center gap-2 rounded-lg" [attr.aria-label]="'Laju, ' + i18n.x('beranda', 'home')">
-          <app-logo [size]="32" /><span class="text-xl font-extrabold tracking-tight">Laju</span>
+        <a routerLink="/" class="flex items-center gap-2" [attr.aria-label]="'Laju, ' + i18n.x('beranda', 'home')">
+          <app-logo [size]="32" /><span class="text-2xl font-extrabold" style="font-stretch:78%">Laju</span>
         </a>
         <nav class="ms-4 hidden items-center gap-1 md:flex" [attr.aria-label]="i18n.x('Utama', 'Main')">
           @for (l of links(); track l.to) {
-            <a [routerLink]="l.to" routerLinkActive="bg-brand-soft text-brand" [routerLinkActiveOptions]="{ exact: true }" class="rounded-lg px-3 py-2 text-sm font-bold text-muted hover:text-ink">{{ l.label }}</a>
+            <a [routerLink]="l.to" routerLinkActive="!text-ink shadow-[inset_0_-3px_0_rgb(var(--accent))]" [routerLinkActiveOptions]="{ exact: true }" class="rounded-lg px-3 py-2 text-sm font-bold text-muted hover:text-ink">{{ l.label }}</a>
           }
         </nav>
         <div class="ms-auto flex items-center gap-2">
@@ -33,9 +33,9 @@ import { LangSwitch, ThemeToggle } from '../../shared/components/prefs';
       </div>
       <nav class="page flex gap-1 overflow-x-auto pb-2 md:hidden" [attr.aria-label]="i18n.x('Utama (ponsel)', 'Main (mobile)')">
         @for (l of links(); track l.to) {
-          <a [routerLink]="l.to" routerLinkActive="bg-brand-soft text-brand" [routerLinkActiveOptions]="{ exact: true }" class="whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-bold text-muted">{{ l.label }}</a>
+          <a [routerLink]="l.to" routerLinkActive="!text-ink shadow-[inset_0_-3px_0_rgb(var(--accent))]" [routerLinkActiveOptions]="{ exact: true }" class="whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-bold text-muted">{{ l.label }}</a>
         }
-        <a routerLink="/masuk" class="whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-bold text-accent">{{ i18n.x('Coba demo', 'Try the demo') }}</a>
+        <a routerLink="/masuk" class="whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-bold text-accent-ink">{{ i18n.x('Coba demo', 'Try the demo') }}</a>
       </nav>
     </header>
     <main #main tabindex="-1" class="min-h-[70vh] outline-none"><router-outlet /></main>
@@ -46,7 +46,7 @@ import { LangSwitch, ThemeToggle } from '../../shared/components/prefs';
           <p class="mt-3 max-w-xs text-sm text-muted">{{ i18n.x('Platform logistik pengiriman paket antarkota. Ini prototipe untuk portofolio: semua pesanan, kurir, dan paket adalah data fiktif.', 'Intercity parcel logistics platform. A portfolio prototype: every order, courier and parcel is fictional.') }}</p>
         </div>
         <nav [attr.aria-label]="i18n.x('Tautan', 'Links')">
-          <p class="text-xs font-bold uppercase tracking-wide text-muted">{{ i18n.x('Layanan', 'Services') }}</p>
+          <p class="text-xs font-bold text-muted">{{ i18n.x('Layanan', 'Services') }}</p>
           <ul class="mt-3 space-y-2 text-sm font-semibold">
             <li><a routerLink="/lacak" class="hover:underline">{{ i18n.x('Lacak paket', 'Track a parcel') }}</a></li>
             <li><a routerLink="/tarif" class="hover:underline">{{ i18n.x('Cek tarif', 'Check rates') }}</a></li>
@@ -54,7 +54,7 @@ import { LangSwitch, ThemeToggle } from '../../shared/components/prefs';
           </ul>
         </nav>
         <nav [attr.aria-label]="i18n.x('Demo', 'Demo')">
-          <p class="text-xs font-bold uppercase tracking-wide text-muted">{{ i18n.x('Coba demo', 'Try the demo') }}</p>
+          <p class="text-xs font-bold text-muted">{{ i18n.x('Coba demo', 'Try the demo') }}</p>
           <ul class="mt-3 space-y-2 text-sm font-semibold">
             <li><a routerLink="/masuk" [queryParams]="{ untuk: 'ops' }" class="hover:underline">{{ i18n.x('Konsol operator', 'Operator console') }}</a></li>
             <li><a routerLink="/masuk" [queryParams]="{ untuk: 'courier' }" class="hover:underline">{{ i18n.x('Aplikasi kurir', 'Courier app') }}</a></li>
