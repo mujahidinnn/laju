@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --canvas: 244 245 242;
+  --surface: 255 255 255;
+  --sunken: 236 238 233;
+  --ink: 15 27 45;
+  --muted: 86 98 116;
+  --line: 218 222 226;
+  --brand: 15 42 77;
+  --brand-soft: 226 234 246;
+  --on-brand: 255 255 255;
+  --accent: 194 65 12;
+  --accent-soft: 255 237 222;
+  --on-accent: 255 255 255;
+  --ok: 4 120 87;
+  --ok-soft: 220 245 233;
+  --warn: 146 84 6;
+  --warn-soft: 254 243 199;
+  --bad: 185 28 28;
+  --bad-soft: 254 226 226;
+  --info: 29 78 216;
+  --info-soft: 224 234 255;
+  --shadow: 15 27 45;
+  --dir: 1;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --canvas: 10 14 22;
+  --surface: 19 26 39;
+  --sunken: 14 20 31;
+  --ink: 232 236 242;
+  --muted: 163 174 190;
+  --line: 42 52 69;
+  --brand: 125 170 235;
+  --brand-soft: 27 41 66;
+  --on-brand: 10 14 22;
+  --accent: 251 146 60;
+  --accent-soft: 56 32 17;
+  --on-accent: 10 14 22;
+  --ok: 52 211 153;
+  --ok-soft: 13 48 36;
+  --warn: 251 191 36;
+  --warn-soft: 54 41 10;
+  --bad: 248 113 113;
+  --bad-soft: 60 22 22;
+  --info: 125 170 255;
+  --info-soft: 24 37 68;
+  --shadow: 0 0 0;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-canvas font-sans text-ink antialiased; font-feature-settings: 'tnum' 1; }
+  :focus-visible { outline: 3px solid rgb(var(--accent)); outline-offset: 2px; border-radius: 4px; }
+  h1, h2, h3 { @apply font-extrabold tracking-tight; text-wrap: balance; }
+  button { @apply cursor-pointer; }
+  button:disabled { @apply cursor-not-allowed; }
+  html:has(dialog[open]) { overflow: hidden; }
+}
+
+@layer components {
+  .card { @apply rounded-2xl border border-line bg-surface shadow-card; }
+  .card-pad { @apply p-4 sm:p-5; }
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-transparent px-4 py-2 text-sm font-bold transition disabled:opacity-50; }
+  .btn-primary { @apply btn bg-brand text-brand-on hover:-translate-y-px hover:shadow-md; }
+  .btn-accent { @apply btn bg-accent text-accent-on hover:-translate-y-px hover:shadow-md; }
+  .btn-ghost { @apply btn border-line bg-surface text-ink hover:bg-sunken; }
+  .btn-danger { @apply btn border-bad/40 bg-bad-soft text-bad hover:-translate-y-px hover:shadow-md; }
+  .btn-sm { @apply min-h-9 rounded-lg px-3 py-1.5 text-xs; }
+  .field { @apply min-h-11 w-full rounded-xl border border-line bg-surface px-3.5 py-2 text-ink outline-none placeholder:text-muted/70 focus:border-brand focus:ring-2 focus:ring-brand/25 disabled:bg-sunken; }
+  .field.ng-invalid.ng-touched { @apply border-bad; }
+  .label { @apply mb-1 block text-xs font-bold uppercase tracking-wide text-muted; }
+  .err { @apply mt-1 text-xs font-semibold text-bad; }
+  .chip { @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-bold; }
+  .chip-neutral { @apply chip bg-sunken text-muted; }
+  .chip-info { @apply chip bg-info-soft text-info; }
+  .chip-warn { @apply chip bg-warn-soft text-warn; }
+  .chip-ok { @apply chip bg-ok-soft text-ok; }
+  .chip-bad { @apply chip bg-bad-soft text-bad; }
+  .chip-brand { @apply chip bg-brand-soft text-brand; }
+  .tbl { @apply w-full border-collapse text-sm; }
+  .tbl th { @apply whitespace-nowrap border-b border-line px-3 py-2.5 text-start text-xs font-bold uppercase tracking-wide text-muted; }
+  .tbl td { @apply border-b border-line/70 px-3 py-2.5 align-middle; }
+  .tbl tbody tr:hover { @apply bg-sunken/60; }
+  .skeleton { @apply animate-shimmer rounded-lg bg-gradient-to-r from-sunken via-line/60 to-sunken bg-[length:200%_100%]; }
+  .kbd { @apply rounded border border-line bg-sunken px-1.5 py-0.5 font-mono text-[11px] text-muted; }
+  .page { @apply mx-auto w-full max-w-7xl px-4 sm:px-6; }
+  .mono { font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; }
+}
+
+select.field {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23788396' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 0.9em;
+  background-position: right 0.75rem center;
+  padding-inline-end: 2rem;
+}
+
+input[type='checkbox'], input[type='radio'] { accent-color: rgb(var(--brand)); width: 1.1rem; height: 1.1rem; }
+
+dialog { @apply rounded-2xl border border-line bg-surface p-0 text-ink shadow-2xl; max-height: 90dvh; }
+dialog::backdrop { background: rgb(8 12 20 / 0.6); }
+dialog[open] { animation: dialog-in 0.16s ease-out; }
+@keyframes dialog-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+
+.leaflet-container { font-family: inherit; background: rgb(var(--sunken)); }
+:root[data-theme='dark'] .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9); }
+.leaflet-div-icon { background: none; border: 0; }
+
+.pin { position: relative; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9999px; font-size: 11px; font-weight: 800; box-shadow: 0 0 0 2px rgb(var(--surface)), 0 2px 6px rgb(0 0 0 / 0.35); }
+.pin-label { position: absolute; top: 31px; left: 50%; transform: translateX(-50%); white-space: nowrap; border-radius: 6px; padding: 1px 6px; font-size: 10px; font-weight: 800; background: rgb(var(--surface)); color: rgb(var(--ink)); box-shadow: 0 1px 3px rgb(0 0 0 / 0.3); }
+.leaflet-container:not(.leaflet-zoom-anim) .leaflet-marker-icon.glide { transition: transform 0.95s linear; }
+.pin.pulse::after { content: ''; position: absolute; inset: 0; border-radius: 9999px; background: inherit; opacity: 0.5; animation: ping2 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; z-index: -1; }
+.pin.hub { border-radius: 8px; }
+@keyframes ping2 { 75%, 100% { transform: scale(2.2); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+@media (max-width: 767px) {
+  input, select, textarea { font-size: 16px !important; }
+}
+
+body { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
+
+@media print {
+  body * { visibility: hidden; }
+  .print-area, .print-area * { visibility: visible; }
+  .print-area { position: absolute; inset: 0 auto auto 0; width: 100%; }
+  .no-print { display: none !important; }
+  @page { margin: 10mm; }
+}

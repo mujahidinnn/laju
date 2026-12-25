@@ -1,0 +1,30 @@
+{
+  "/": {
+    "title": { "id": "Kirim paket antarkota, lacak sampai tujuan", "en": "Intercity parcel shipping, tracked to the door" },
+    "description": {
+      "id": "Demo platform logistik: cek tarif 4 layanan, lacak resi dengan peta, konsol operator dispatch, dan aplikasi kurir dengan bukti serah terima. Prototipe portofolio, semua data fiktif.",
+      "en": "Logistics platform demo: rates for 4 services, map-based parcel tracking, a dispatch operator console and a courier app with proof of delivery. Portfolio prototype, all data fictional."
+    }
+  },
+  "/lacak": {
+    "title": { "id": "Lacak paket", "en": "Track a parcel" },
+    "description": {
+      "id": "Masukkan nomor resi Laju untuk melihat status, riwayat, peta posisi kurir, dan bukti serah terima.",
+      "en": "Enter a Laju tracking number to see status, history, courier position on the map and proof of delivery."
+    }
+  },
+  "/tarif": {
+    "title": { "id": "Cek tarif pengiriman", "en": "Shipping rates" },
+    "description": {
+      "id": "Hitung ongkos kirim antar 10 kota: Sameday, Express, Reguler, dan Cargo, lengkap dengan berat volumetrik, asuransi, dan biaya COD.",
+      "en": "Calculate shipping cost between 10 cities: Same-day, Express, Regular and Cargo, with volumetric weight, insurance and COD fee."
+    }
+  },
+  "/jangkauan": {
+    "title": { "id": "Jangkauan dan hub", "en": "Coverage and hubs" },
+    "description": {
+      "id": "10 hub Laju di Sumatera, Jawa, Bali, dan Sulawesi, beserta estimasi waktu antar kota.",
+      "en": "10 Laju hubs across Sumatra, Java, Bali and Sulawesi, with estimated transit times between cities."
+    }
+  }
+}

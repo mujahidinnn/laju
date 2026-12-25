@@ -1,0 +1,28 @@
+{
+  "id": "/id/",
+  "name": "Laju: logistik pengiriman paket",
+  "short_name": "Laju",
+  "description": "Demo platform logistik: cek tarif, lacak resi di peta, konsol operator dispatch, dan aplikasi kurir dengan bukti serah terima. Semua data fiktif.",
+  "lang": "id",
+  "dir": "ltr",
+  "start_url": "/id/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f5f2",
+  "theme_color": "#0f2a4d",
+  "categories": ["business", "productivity", "utilities"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Lacak paket", "short_name": "Lacak", "description": "Lacak nomor resi", "url": "/id/lacak?source=shortcut", "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Cek tarif", "short_name": "Tarif", "description": "Hitung ongkos kirim", "url": "/id/tarif?source=shortcut", "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Konsol operator", "short_name": "Operator", "description": "Dashboard dispatch", "url": "/id/ops/dashboard?source=shortcut", "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Aplikasi kurir", "short_name": "Kurir", "description": "Tugas hari ini", "url": "/id/kurir/tugas?source=shortcut", "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ]
+}

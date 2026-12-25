@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /id/ops
+Disallow: /en/ops
+Disallow: /id/kurir
+Disallow: /en/kurir
+Disallow: /id/masuk
+Disallow: /en/masuk
+
+Sitemap: https://laju.mujahidin.my.id/sitemap.xml

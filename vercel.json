@@ -1,0 +1,31 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist/laju/browser",
+  "rewrites": [
+    { "source": "/:lang(id|en)", "destination": "/:lang/index.html" },
+    { "source": "/:lang(id|en)/:path((?!.*\\.).*)", "destination": "/:lang/index.html" },
+    { "source": "/:path((?!.*\\.).*)", "destination": "/id/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/:file((?:main|chunk|styles|polyfills)-[A-Za-z0-9_-]+\\.(?:js|css))",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/(ngsw-worker.js|ngsw.json|manifest.webmanifest|safety-worker.js|worker-basic.min.js)",
+      "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(self)" }
+      ]
+    }
+  ]
+}
