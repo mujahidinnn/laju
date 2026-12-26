@@ -20,103 +20,118 @@ const SERVICE_ICON: Record<ServiceId, IconName> = { 'same-day': 'zap', express: 
   selector: 'app-home',
   imports: [RouterLink, Icon, LajuMap, StatCard, QuickRate, ResiSearch],
   template: `
-    <section class="border-b border-ink" aria-labelledby="hero-title">
-      <div class="page grid gap-8 py-10 sm:py-14 lg:grid-cols-[1.25fr_1fr] lg:gap-12 lg:py-16">
-        <div>
-          <h1 id="hero-title" class="text-6xl sm:text-7xl lg:text-[5.5rem]">{{ i18n.x('Kirim ke mana saja, lacak sampai depan pintu.', 'Ship anywhere, track it to the door.') }}</h1>
-          <p class="mt-5 max-w-xl text-lg text-muted">{{ i18n.x('Laju menghubungkan 10 kota lewat hub, truk, dan pesawat. Semua bergerak sungguhan di simulasi: lacak paketnya, lalu coba jadi operator atau kurir.', 'Laju links 10 cities through hubs, trucks and planes. Everything really moves in the simulation: track a parcel, then try being the operator or the courier.') }}</p>
-          <p class="mt-3 text-sm font-semibold">{{ i18n.x('Demo portofolio, semua data fiktif.', 'Portfolio demo, all data fictional.') }}</p>
-        </div>
-        <div class="self-start border-2 border-ink bg-surface">
-          <div class="hazard h-3" aria-hidden="true"></div>
-          <div class="p-4 sm:p-5"><app-resi-search /></div>
-        </div>
+    <section aria-labelledby="hero-title">
+      <div class="page pb-6 pt-14 text-center sm:pt-24">
+        <h1 id="hero-title" class="text-5xl sm:text-7xl lg:text-[6rem]">
+          <span class="u-solid mx-1.5 inline-block sm:mx-3">{{ i18n.x('Kirim.', 'Send.') }}</span>
+          <span class="u-dash mx-1.5 inline-block sm:mx-3">{{ i18n.x('Lacak.', 'Track.') }}</span>
+          <span class="u-dot mx-1.5 inline-block sm:mx-3">{{ i18n.x('Terima.', 'Receive.') }}</span>
+        </h1>
+        <p class="mx-auto mt-8 max-w-xl text-lg text-muted">{{ i18n.x('Laju menghubungkan 10 kota lewat hub, truk, dan pesawat. Semua bergerak sungguhan di simulasi: lacak paketnya, lalu coba jadi operator atau kurir.', 'Laju links 10 cities through hubs, trucks and planes. Everything really moves in the simulation: track a parcel, then try being the operator or the courier.') }}</p>
+        <div class="mx-auto mt-10 max-w-2xl text-start"><app-resi-search /></div>
+        <p class="mt-6 text-sm text-muted">{{ i18n.x('Demo portofolio, semua data fiktif.', 'Portfolio demo, all data fictional.') }}</p>
       </div>
-      <div class="page pb-10"><app-quick-rate class="block" /></div>
+      <div class="page pb-20 pt-10"><app-quick-rate class="block" /></div>
     </section>
 
-    <section class="page py-14" aria-labelledby="services-title">
-      <h2 id="services-title" class="text-4xl">{{ i18n.x('Empat layanan, satu resi', 'Four services, one tracking number') }}</h2>
-      <ul class="mt-6 grid border-t-2 border-ink sm:grid-cols-2 lg:grid-cols-4">
-        @for (s of services(); track s.id) {
-          <li class="flex flex-col border-b border-line py-5 sm:pe-5 lg:border-b-0 lg:border-e lg:px-5 lg:first:ps-0 lg:last:border-e-0">
-            <h3 class="flex items-center gap-2 text-2xl"><app-icon [name]="s.icon" [size]="20" />{{ labels.service(s.id) }}</h3>
-            <p class="mt-2 text-sm text-muted">{{ labels.serviceTagline(s.id) }}</p>
-            <dl class="mt-4 space-y-1.5 text-sm">
-              <div class="flex justify-between gap-2"><dt class="text-muted">{{ i18n.x('Mulai dari', 'From') }}</dt><dd class="font-bold tabular-nums">{{ i18n.idr(s.from) }}</dd></div>
-              <div class="flex justify-between gap-2"><dt class="text-muted">{{ i18n.x('Estimasi', 'Estimate') }}</dt><dd class="font-bold">{{ s.eta }}</dd></div>
-              <div class="flex justify-between gap-2"><dt class="text-muted">{{ i18n.x('Berat', 'Weight') }}</dt><dd class="font-bold">{{ s.min }}–{{ i18n.kg(s.max) }}</dd></div>
-            </dl>
-          </li>
-        }
-      </ul>
+    <section class="page py-16 sm:py-24" aria-labelledby="services-title">
+      <div class="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
+        <div>
+          <h2 id="services-title" class="text-4xl sm:text-5xl">{{ i18n.x('Empat layanan, satu resi', 'Four services, one tracking number') }}</h2>
+          <p class="mt-4 max-w-sm text-muted">{{ i18n.x('Pilih kecepatan yang pas. Pelacakan dan bukti terima sama untuk semuanya.', 'Pick the speed that fits. Tracking and proof of delivery are the same for all.') }}</p>
+          <a routerLink="/tarif" class="btn-ghost mt-6">{{ i18n.x('Bandingkan tarif', 'Compare rates') }}</a>
+        </div>
+        <ul class="grid gap-4 sm:grid-cols-2">
+          @for (s of services(); track s.id) {
+            <li class="flex flex-col rounded-3xl bg-sunken p-6">
+              <h3 class="flex items-center gap-2.5 text-2xl"><app-icon [name]="s.icon" [size]="22" />{{ labels.service(s.id) }}</h3>
+              <p class="mt-2 text-sm text-muted">{{ labels.serviceTagline(s.id) }}</p>
+              <dl class="mt-6 space-y-2 border-t border-line pt-4 text-sm">
+                <div class="flex justify-between gap-2"><dt class="text-muted">{{ i18n.x('Mulai dari', 'From') }}</dt><dd class="font-semibold tabular-nums">{{ i18n.idr(s.from) }}</dd></div>
+                <div class="flex justify-between gap-2"><dt class="text-muted">{{ i18n.x('Estimasi', 'Estimate') }}</dt><dd class="font-semibold">{{ s.eta }}</dd></div>
+                <div class="flex justify-between gap-2"><dt class="text-muted">{{ i18n.x('Berat', 'Weight') }}</dt><dd class="font-semibold">{{ s.min }}–{{ i18n.kg(s.max) }}</dd></div>
+              </dl>
+            </li>
+          }
+        </ul>
+      </div>
     </section>
 
-    <section class="border-y border-ink bg-sunken py-14" aria-labelledby="how-title">
-      <div class="page">
-        <h2 id="how-title" class="text-4xl">{{ i18n.x('Dari pintu ke pintu dalam empat langkah', 'Door to door in four steps') }}</h2>
-        <ol class="mt-8 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+    <section class="page py-16 sm:py-24" aria-labelledby="how-title">
+      <div class="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
+        <h2 id="how-title" class="text-4xl sm:text-5xl">{{ i18n.x('Dari pintu ke pintu dalam empat langkah', 'Door to door in four steps') }}</h2>
+        <ol class="divide-y divide-line border-y border-line">
           @for (st of steps(); track st.icon; let i = $index) {
-            <li class="border-t-2 border-ink pt-3">
-              <p class="num text-5xl leading-none" aria-hidden="true">{{ i + 1 }}</p>
-              <h3 class="mt-3 text-2xl">{{ st.title }}</h3>
-              <p class="mt-1 text-sm text-muted">{{ st.text }}</p>
+            <li class="grid grid-cols-[3.5rem_1fr] gap-4 py-6 sm:grid-cols-[5rem_12rem_1fr]">
+              <p class="num text-4xl leading-none text-muted" aria-hidden="true">{{ i + 1 }}</p>
+              <h3 class="text-2xl">{{ st.title }}</h3>
+              <p class="col-start-2 text-sm text-muted sm:col-start-3">{{ st.text }}</p>
             </li>
           }
         </ol>
       </div>
     </section>
 
-    <section class="page py-14" aria-labelledby="stats-title">
-      <h2 id="stats-title" class="text-4xl">{{ i18n.x('Angka dari simulasi yang sedang berjalan', 'Numbers from the running simulation') }}</h2>
-      <div class="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-5">
-        <app-stat [label]="i18n.x('Paket terkirim', 'Parcels delivered')" [value]="i18n.num(stats().delivered)" icon="package-check" tone="ok" />
-        <app-stat [label]="i18n.x('Sedang di jalan', 'On the move')" [value]="i18n.num(stats().moving)" icon="truck" tone="info" />
-        <app-stat [label]="i18n.x('Kurir bertugas', 'Couriers on duty')" [value]="i18n.num(stats().couriers)" icon="bike" tone="accent" />
-        <app-stat [label]="i18n.x('Tepat waktu', 'On time')" [value]="stats().onTime + '%'" icon="timer" tone="ok" />
-        <app-stat class="col-span-2 lg:col-span-1" [label]="i18n.x('Hub aktif', 'Active hubs')" [value]="hubs.length" icon="warehouse" tone="brand" />
-      </div>
-    </section>
-
-    <section class="page pb-14" aria-labelledby="coverage-title">
-      <div class="grid items-center gap-6 lg:grid-cols-2">
+    <section class="page py-16 sm:py-24" aria-labelledby="stats-title">
+      <div class="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
         <div>
-          <h2 id="coverage-title" class="text-4xl">{{ i18n.x('10 hub dari Medan sampai Makassar', '10 hubs from Medan to Makassar') }}</h2>
-          <p class="mt-3 text-muted">{{ i18n.x('Paket antarkota dikumpulkan di hub asal, naik truk atau pesawat (Express di atas 600 km), disortir di hub tujuan, lalu diantar kurir lokal.', 'Intercity parcels are gathered at the origin hub, ride a truck or plane (Express beyond 600 km), get sorted at the destination hub, then go out with a local courier.') }}</p>
-          <a routerLink="/jangkauan" class="btn-primary mt-5">{{ i18n.x('Lihat jangkauan dan waktu tempuh', 'See coverage and transit times') }}<app-icon name="arrow-right" [size]="16" /></a>
+          <h2 id="stats-title" class="text-4xl sm:text-5xl">{{ i18n.x('Angka dari simulasi yang sedang berjalan', 'Numbers from the running simulation') }}</h2>
         </div>
-        <app-map class="h-72 sm:h-96" [markers]="markers" [label]="i18n.x('Peta 10 hub Laju', 'Map of the 10 Laju hubs')" fitKey="home" />
-      </div>
-    </section>
-
-    <section class="border-y border-ink bg-ink py-14 text-canvas" aria-labelledby="demo-title">
-      <div class="page">
-        <h2 id="demo-title" class="text-4xl">{{ i18n.x('Coba demonya', 'Try the demo') }}</h2>
-        <p class="mt-2 max-w-2xl text-canvas/75">{{ i18n.x('Tanpa kata sandi. Tindakan di satu peran langsung terlihat di peran lain, termasuk di halaman lacak ini.', 'No password. What you do in one role shows up in the others, including on these tracking pages.') }}</p>
-        <div class="mt-6 grid gap-4 md:grid-cols-2">
-          <a routerLink="/masuk" [queryParams]="{ untuk: 'ops' }" class="group flex items-start gap-4 border border-canvas/30 p-5 text-canvas hover:border-accent hover:bg-canvas/5">
-            <span class="mt-1 text-accent"><app-icon name="layout-dashboard" [size]="22" /></span>
-            <span><span class="block text-lg font-bold">{{ i18n.x('Konsol operator', 'Operator console') }}</span><span class="mt-1 block text-sm text-canvas/70">{{ i18n.x('Buat pesanan, dispatch dengan drag-drop, peta langsung, COD, laporan.', 'Create orders, drag-and-drop dispatch, live map, COD, reports.') }}</span><span class="mt-2 inline-flex items-center gap-1 text-sm font-bold text-accent">{{ i18n.x('Masuk sebagai operator', 'Enter as operator') }}<app-icon name="arrow-right" [size]="15" /></span></span>
-          </a>
-          <a routerLink="/masuk" [queryParams]="{ untuk: 'courier' }" class="group flex items-start gap-4 border border-canvas/30 p-5 text-canvas hover:border-accent hover:bg-canvas/5">
-            <span class="mt-1 text-accent"><app-icon name="smartphone" [size]="22" /></span>
-            <span><span class="block text-lg font-bold">{{ i18n.x('Aplikasi kurir', 'Courier app') }}</span><span class="mt-1 block text-sm text-canvas/70">{{ i18n.x('Ambil tugas, mulai perjalanan, tanda tangan penerima, foto bukti.', 'Take tasks, start trips, capture a signature and photo proof.') }}</span><span class="mt-2 inline-flex items-center gap-1 text-sm font-bold text-accent">{{ i18n.x('Masuk sebagai kurir', 'Enter as courier') }}<app-icon name="arrow-right" [size]="15" /></span></span>
-          </a>
+        <div class="grid grid-cols-2 gap-4 lg:grid-cols-3">
+          <app-stat [label]="i18n.x('Paket terkirim', 'Parcels delivered')" [value]="i18n.num(stats().delivered)" tone="ok" />
+          <app-stat [label]="i18n.x('Sedang di jalan', 'On the move')" [value]="i18n.num(stats().moving)" tone="info" />
+          <app-stat [label]="i18n.x('Kurir bertugas', 'Couriers on duty')" [value]="i18n.num(stats().couriers)" tone="accent" />
+          <app-stat [label]="i18n.x('Tepat waktu', 'On time')" [value]="stats().onTime + '%'" tone="ok" />
+          <app-stat [label]="i18n.x('Hub aktif', 'Active hubs')" [value]="hubs.length" tone="brand" />
         </div>
       </div>
     </section>
 
-    <section class="page py-14" aria-labelledby="faq-title">
-      <h2 id="faq-title" class="text-4xl">{{ i18n.x('Pertanyaan yang sering muncul', 'Frequently asked questions') }}</h2>
-      <div class="mt-6 max-w-3xl divide-y divide-line border-y-2 border-ink">
-        @for (f of faq(); track f.q) {
-          <details class="group px-4 py-1 sm:px-5">
-            <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 py-2 font-bold [&::-webkit-details-marker]:hidden">
-              {{ f.q }}<app-icon name="chevron-down" [size]="18" class="text-muted transition group-open:rotate-180" />
-            </summary>
-            <p class="pb-4 text-sm text-muted">{{ f.a }}</p>
-          </details>
-        }
+    <section class="page py-16 sm:py-24" aria-labelledby="coverage-title">
+      <div class="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
+        <div>
+          <h2 id="coverage-title" class="text-4xl sm:text-5xl">{{ i18n.x('10 hub dari Medan sampai Makassar', '10 hubs from Medan to Makassar') }}</h2>
+          <p class="mt-4 max-w-sm text-muted">{{ i18n.x('Paket antarkota dikumpulkan di hub asal, naik truk atau pesawat (Express di atas 600 km), disortir di hub tujuan, lalu diantar kurir lokal.', 'Intercity parcels are gathered at the origin hub, ride a truck or plane (Express beyond 600 km), get sorted at the destination hub, then go out with a local courier.') }}</p>
+          <a routerLink="/jangkauan" class="btn-primary mt-6">{{ i18n.x('Lihat jangkauan dan waktu tempuh', 'See coverage and transit times') }}</a>
+        </div>
+        <app-map class="h-80 overflow-hidden rounded-[28px] sm:h-[28rem]" [markers]="markers" [label]="i18n.x('Peta 10 hub Laju', 'Map of the 10 Laju hubs')" fitKey="home" />
+      </div>
+    </section>
+
+    <section class="page py-8 sm:py-12" aria-labelledby="demo-title">
+      <div class="rounded-[32px] bg-ink p-8 text-canvas sm:p-14">
+        <h2 id="demo-title" class="max-w-xl text-4xl sm:text-5xl">{{ i18n.x('Coba demonya', 'Try the demo') }}</h2>
+        <p class="mt-4 max-w-xl text-canvas/70">{{ i18n.x('Tanpa kata sandi. Tindakan di satu peran langsung terlihat di peran lain, termasuk di halaman lacak ini.', 'No password. What you do in one role shows up in the others, including on these tracking pages.') }}</p>
+        <div class="mt-10 grid gap-4 md:grid-cols-2">
+          <a routerLink="/masuk" [queryParams]="{ untuk: 'ops' }" class="group flex flex-col rounded-3xl border border-canvas/20 p-6 transition-colors hover:bg-canvas/10">
+            <app-icon name="layout-dashboard" [size]="26" />
+            <span class="mt-8 text-2xl font-semibold">{{ i18n.x('Konsol operator', 'Operator console') }}</span>
+            <span class="mt-2 text-sm text-canvas/70">{{ i18n.x('Buat pesanan, dispatch dengan drag-drop, peta langsung, COD, laporan.', 'Create orders, drag-and-drop dispatch, live map, COD, reports.') }}</span>
+            <span class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold">{{ i18n.x('Masuk sebagai operator', 'Enter as operator') }}<app-icon name="arrow-right" [size]="15" /></span>
+          </a>
+          <a routerLink="/masuk" [queryParams]="{ untuk: 'courier' }" class="group flex flex-col rounded-3xl border border-canvas/20 p-6 transition-colors hover:bg-canvas/10">
+            <app-icon name="smartphone" [size]="26" />
+            <span class="mt-8 text-2xl font-semibold">{{ i18n.x('Aplikasi kurir', 'Courier app') }}</span>
+            <span class="mt-2 text-sm text-canvas/70">{{ i18n.x('Ambil tugas, mulai perjalanan, tanda tangan penerima, foto bukti.', 'Take tasks, start trips, capture a signature and photo proof.') }}</span>
+            <span class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold">{{ i18n.x('Masuk sebagai kurir', 'Enter as courier') }}<app-icon name="arrow-right" [size]="15" /></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="page py-16 sm:py-24" aria-labelledby="faq-title">
+      <div class="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
+        <h2 id="faq-title" class="text-4xl sm:text-5xl">{{ i18n.x('Pertanyaan yang sering muncul', 'Frequently asked questions') }}</h2>
+        <div class="divide-y divide-line border-y border-line">
+          @for (f of faq(); track f.q) {
+            <details class="group py-1">
+              <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 py-3 text-lg font-medium [&::-webkit-details-marker]:hidden">
+                {{ f.q }}<app-icon name="chevron-down" [size]="20" class="shrink-0 text-muted transition group-open:rotate-180" />
+              </summary>
+              <p class="max-w-2xl pb-5 text-muted">{{ f.a }}</p>
+            </details>
+          }
+        </div>
       </div>
     </section>
   `,

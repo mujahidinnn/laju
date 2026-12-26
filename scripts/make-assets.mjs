@@ -3,16 +3,16 @@
 import { chromium } from '@playwright/test';
 import { writeFileSync } from 'node:fs';
 
-const NAVY = '#101418';
-const ORANGE = '#f5d90a';
+const NAVY = '#03030f';
+const ORANGE = '#6e87ff';
 
 const mark = (size, { pad = 0, bg = true } = {}) => {
   const inner = size - pad * 2;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
-    ${bg ? `<rect width="${size}" height="${size}" fill="${ORANGE}"/>` : ''}
+    ${bg ? `<rect width="${size}" height="${size}" rx="${pad ? 0 : size / 2}" fill="${NAVY}"/>` : ''}
     <g transform="translate(${pad} ${pad}) scale(${inner / 32})">
-      <path d="M10 7v17h8" fill="none" stroke="#101418" stroke-width="3.2" stroke-linecap="square"/>
-      <path d="M16 11h8M18.5 16h5.5" stroke="#101418" stroke-width="2.6"/>
+      <path d="M10 7v17h8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M16 11h8M18.5 16h5.5" stroke="${ORANGE}" stroke-width="2.6" stroke-linecap="round"/>
     </g></svg>`;
 };
 
@@ -20,13 +20,13 @@ const og = (lang) => {
   const t = lang === 'id'
     ? { h: 'Kirim paket,<br>lacak sampai tujuan', s: 'Cek tarif, lacak resi di peta, konsol operator, dan aplikasi kurir dengan bukti serah terima.', tag: 'Demo portofolio · data fiktif' }
     : { h: 'Ship a parcel,<br>track it to the door', s: 'Rates, map tracking, a dispatch console and a courier app with proof of delivery.', tag: 'Portfolio demo · fictional data' };
-  return `<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&display=swap" rel="stylesheet">
-  <style>*{box-sizing:border-box;margin:0}body{width:1200px;height:630px;background:${NAVY};color:#fff;font-family:Archivo,system-ui,sans-serif;position:relative;overflow:hidden}
+  return `<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500..800&display=swap" rel="stylesheet">
+  <style>*{box-sizing:border-box;margin:0}body{width:1200px;height:630px;background:${NAVY};color:#fff;font-family:'Plus Jakarta Sans',system-ui,sans-serif;position:relative;overflow:hidden}
   .wrap{position:absolute;inset:0;padding:72px 80px;display:flex;flex-direction:column;justify-content:space-between}
   .brand{display:flex;align-items:center;gap:16px;font-size:40px;font-weight:800}
-  h1{font-size:112px;line-height:.98;font-weight:800;font-stretch:72%}
+  h1{font-size:92px;line-height:1.02;font-weight:600;letter-spacing:-3px}
   p{font-size:28px;line-height:1.35;color:#c9ccd0;max-width:700px;margin-top:24px}
-  .tag{display:inline-block;border:2px solid ${ORANGE};color:${ORANGE};padding:8px 18px;border-radius:0;font-size:22px;font-weight:700}
+  .tag{display:inline-block;border:2px solid ${ORANGE};color:${ORANGE};padding:8px 18px;border-radius:999px;font-size:22px;font-weight:700}
   svg.route{position:absolute;right:-40px;top:60px;opacity:.95}</style></head><body>
   <svg class="route" width="620" height="520" viewBox="0 0 620 520" fill="none">
     <path d="M60 470C180 470 200 330 300 300S470 300 500 180 560 70 580 40" stroke="${ORANGE}" stroke-width="6" stroke-dasharray="4 16" stroke-linecap="round"/>

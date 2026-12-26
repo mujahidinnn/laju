@@ -12,13 +12,13 @@ import { LangSwitch, ThemeToggle } from '../../shared/components/prefs';
   template: `
     <button type="button" class="btn-primary sr-only z-[80] focus:not-sr-only focus:fixed focus:start-2 focus:top-2" (click)="main.focus()">{{ i18n.x('Lompat ke konten', 'Skip to content') }}</button>
     <header class="sticky top-0 z-40 border-b border-line bg-surface no-print">
-      <div class="page flex min-h-16 items-center gap-3">
+      <div class="page flex min-h-20 items-center gap-3">
         <a routerLink="/" class="flex items-center gap-2" [attr.aria-label]="'Laju, ' + i18n.x('beranda', 'home')">
-          <app-logo [size]="32" /><span class="text-2xl font-bold" style="font-stretch:78%">Laju</span>
+          <app-logo [size]="32" /><span class="text-xl font-semibold tracking-tight">Laju.</span>
         </a>
         <nav class="ms-4 hidden items-center gap-1 md:flex" [attr.aria-label]="i18n.x('Utama', 'Main')">
           @for (l of links(); track l.to) {
-            <a [routerLink]="l.to" routerLinkActive="!text-ink shadow-[inset_0_-3px_0_rgb(var(--accent))]" [routerLinkActiveOptions]="{ exact: true }" class="rounded-lg px-3 py-2 text-sm font-bold text-muted hover:text-ink">{{ l.label }}</a>
+            <a [routerLink]="l.to" routerLinkActive="!bg-sunken !text-ink" [routerLinkActiveOptions]="{ exact: true }" class="rounded-full px-4 py-2 text-sm font-medium text-muted hover:text-ink">{{ l.label }}</a>
           }
         </nav>
         <div class="ms-auto flex items-center gap-2">
@@ -33,9 +33,9 @@ import { LangSwitch, ThemeToggle } from '../../shared/components/prefs';
       </div>
       <nav class="page flex gap-1 overflow-x-auto pb-2 md:hidden" [attr.aria-label]="i18n.x('Utama (ponsel)', 'Main (mobile)')">
         @for (l of links(); track l.to) {
-          <a [routerLink]="l.to" routerLinkActive="!text-ink shadow-[inset_0_-3px_0_rgb(var(--accent))]" [routerLinkActiveOptions]="{ exact: true }" class="whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-bold text-muted">{{ l.label }}</a>
+          <a [routerLink]="l.to" routerLinkActive="!bg-sunken !text-ink" [routerLinkActiveOptions]="{ exact: true }" class="whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium text-muted">{{ l.label }}</a>
         }
-        <a routerLink="/masuk" class="whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-bold text-accent-ink">{{ i18n.x('Coba demo', 'Try the demo') }}</a>
+        <a routerLink="/masuk" class="whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-semibold text-accent-ink">{{ i18n.x('Coba demo', 'Try the demo') }}</a>
       </nav>
     </header>
     <main #main tabindex="-1" class="min-h-[70vh] outline-none"><router-outlet /></main>

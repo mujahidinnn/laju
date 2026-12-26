@@ -5,10 +5,10 @@ import { ToneName, toneColor } from '../tone';
 @Component({
   selector: 'app-stat',
   imports: [],
-  host: { class: 'block border-t-2 border-ink bg-surface p-4' },
+  host: { class: 'block rounded-3xl bg-sunken p-5' },
   template: `
-    <p class="flex items-center gap-2 text-sm font-semibold text-muted"><span class="h-2 w-2 shrink-0" [style.background]="color()" aria-hidden="true"></span>{{ label() }}</p>
-    <p class="num mt-2 leading-none" [class]="big() ? 'text-3xl' : 'text-4xl sm:text-5xl'">{{ value() }}</p>
+    <p class="flex items-center gap-2 text-sm font-semibold text-muted"><span class="h-2 w-2 shrink-0 rounded-full" [style.background]="color()" aria-hidden="true"></span>{{ label() }}</p>
+    <p class="num mt-2 leading-none" [class]="big() ? 'text-3xl' : 'text-4xl'">{{ value() }}</p>
     @if (hint()) { <p class="mt-2 text-xs text-muted">{{ hint() }}</p> }
     <ng-content />
   `,

@@ -13,7 +13,7 @@ export class ThemeService {
       const t = this.theme();
       this.document.documentElement.dataset['theme'] = t;
       save('laju.theme', t);
-      this.document.querySelector('meta[name="theme-color"]:not([media])')?.setAttribute('content', t === 'dark' ? '#111315' : '#101418');
+      this.document.querySelector('meta[name="theme-color"]:not([media])')?.setAttribute('content', t === 'dark' ? '#060610' : '#ffffff');
     });
   }
 

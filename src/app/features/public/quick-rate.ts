@@ -14,10 +14,10 @@ import { buildOffers, daysText, pickBest } from './rate-utils';
 @Component({
   selector: 'app-quick-rate',
   imports: [ReactiveFormsModule, RouterLink, Icon],
-  host: { class: 'card card-pad block lg:grid lg:grid-cols-[1.3fr_1fr] lg:gap-10' },
+  host: { class: 'block rounded-[28px] bg-sunken p-6 sm:p-10 lg:grid lg:grid-cols-[1.3fr_1fr] lg:gap-12' },
   template: `
     <div>
-    <h2 class="text-2xl">{{ i18n.x('Cek ongkir cepat', 'Quick rate check') }}</h2>
+    <h2 class="text-3xl">{{ i18n.x('Cek ongkir cepat', 'Quick rate check') }}</h2>
     <form [formGroup]="form" class="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-3" novalidate>
       <div>
         <label class="label" for="qr-from">{{ i18n.x('Asal', 'From') }}</label>
@@ -37,12 +37,12 @@ import { buildOffers, daysText, pickBest } from './rate-utils';
     <div>
     <div class="mt-4 space-y-2 lg:mt-0" aria-live="polite">
       @if (best(); as b) {
-        <div class="flex items-center justify-between gap-3 border border-s-4 border-line border-s-ok bg-surface px-3 py-2.5">
-          <div><p class="text-xs font-bold">{{ i18n.x('Termurah', 'Cheapest') }} · {{ labels.service(b.cheap.service) }}</p><p class="text-xs text-muted">{{ days(b.cheap.days) }}</p></div>
+        <div class="flex items-center justify-between gap-3 rounded-2xl bg-surface px-4 py-3">
+          <div><p class="text-xs font-bold text-ok">{{ i18n.x('Termurah', 'Cheapest') }} · {{ labels.service(b.cheap.service) }}</p><p class="text-xs text-muted">{{ days(b.cheap.days) }}</p></div>
           <p class="text-lg font-bold tabular-nums">{{ i18n.idr(b.cheap.fee!.total) }}</p>
         </div>
-        <div class="flex items-center justify-between gap-3 border border-s-4 border-line border-s-accent bg-surface px-3 py-2.5">
-          <div><p class="text-xs font-bold">{{ i18n.x('Tercepat', 'Fastest') }} · {{ labels.service(b.fast.service) }}</p><p class="text-xs text-muted">{{ days(b.fast.days) }}</p></div>
+        <div class="flex items-center justify-between gap-3 rounded-2xl bg-surface px-4 py-3">
+          <div><p class="text-xs font-bold text-accent-ink">{{ i18n.x('Tercepat', 'Fastest') }} · {{ labels.service(b.fast.service) }}</p><p class="text-xs text-muted">{{ days(b.fast.days) }}</p></div>
           <p class="text-lg font-bold tabular-nums">{{ i18n.idr(b.fast.fee!.total) }}</p>
         </div>
       } @else {
