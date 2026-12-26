@@ -6,6 +6,7 @@ import { Labels } from '../../core/services/labels';
 import { PageTitle } from '../../core/services/seo';
 import { WorldStore } from '../../core/services/world.store';
 import { EmptyState } from '../../shared/components/empty-state';
+import { PageBanner } from '../../shared/components/page-banner';
 import { Icon } from '../../shared/components/icon';
 import { StatusChip } from '../../shared/components/status-chip';
 import { ResiSearch } from './resi-search';
@@ -14,11 +15,10 @@ import { TrackingResult } from './tracking-result';
 /** `/lacak`, `/lacak/:resi` and `/lacak?resi=a,b`: the route input carries either form. */
 @Component({
   selector: 'app-tracking',
-  imports: [RouterLink, EmptyState, Icon, StatusChip, ResiSearch, TrackingResult],
+  imports: [PageBanner, RouterLink, EmptyState, Icon, StatusChip, ResiSearch, TrackingResult],
   template: `
-    <section class="page py-8 sm:py-12" aria-labelledby="track-title">
-      <h1 id="track-title" class="text-3xl sm:text-4xl">{{ i18n.x('Lacak paket', 'Track a parcel') }}</h1>
-      <p class="mt-2 max-w-2xl text-muted">{{ i18n.x('Status, posisi, dan bukti serah terima diperbarui langsung dari simulasi.', 'Status, position and proof of delivery update live from the simulation.') }}</p>
+        <app-page-banner photo="container-ship" titleId="track-title" [title]="i18n.x('Lacak paket', 'Track a parcel')" [text]="i18n.x('Status, posisi, dan bukti serah terima diperbarui langsung dari simulasi.', 'Status, position and proof of delivery update live from the simulation.')" position="center 55%" />
+    <section class="page py-8 sm:py-10">
       <div class="card card-pad mt-6 max-w-3xl"><app-resi-search [initial]="list().join(', ')" [examples]="mode() !== 'multi' && !single()" /></div>
     </section>
 

@@ -7,6 +7,7 @@ import { HubId } from '../../core/models/types';
 import { I18nService } from '../../core/services/i18n.service';
 import { Labels } from '../../core/services/labels';
 import { WorldStore } from '../../core/services/world.store';
+import { PageBanner } from '../../shared/components/page-banner';
 import { Icon } from '../../shared/components/icon';
 import { LajuMap, MapMarker } from '../../shared/components/laju-map';
 import { daysText } from './rate-utils';
@@ -15,11 +16,10 @@ const AIR_KM = 600;
 
 @Component({
   selector: 'app-coverage',
-  imports: [Icon, LajuMap],
+  imports: [PageBanner, Icon, LajuMap],
   template: `
-    <section class="page py-8 sm:py-12" aria-labelledby="cov-title">
-      <h1 id="cov-title" class="text-3xl sm:text-4xl">{{ i18n.x('Jangkauan dan hub', 'Coverage and hubs') }}</h1>
-      <p class="mt-2 max-w-2xl text-muted">{{ i18n.x('Sepuluh hub di Sumatera, Jawa, Bali, dan Sulawesi. Pilih hub di peta atau di tabel untuk menyorot barisnya.', 'Ten hubs across Sumatra, Java, Bali and Sulawesi. Pick a hub on the map or in the table to highlight its row.') }}</p>
+        <app-page-banner photo="port-aerial" titleId="cov-title" [title]="i18n.x('Jangkauan dan hub', 'Coverage and hubs')" [text]="i18n.x('Sepuluh hub di Sumatera, Jawa, Bali, dan Sulawesi. Pilih hub di peta atau di tabel untuk menyorot barisnya.', 'Ten hubs across Sumatra, Java, Bali and Sulawesi. Pick a hub on the map or in the table to highlight its row.')" position="center 45%" />
+    <section class="page py-8 sm:py-10">
       <div class="mt-6 grid gap-6 lg:grid-cols-[1.5fr_1fr]">
         <app-map class="h-[22rem] sm:h-[32rem]" [markers]="markers()" fitKey="coverage" [label]="i18n.x('Peta hub Laju', 'Laju hub map')" (picked)="pick($event)" />
         <div class="overflow-x-auto rounded-2xl border border-line bg-surface" tabindex="0" role="region" [attr.aria-label]="i18n.x('Daftar hub, dapat digulir', 'Hub list, scrollable')">

@@ -71,3 +71,5 @@ axe-core (WCAG 2.1 A/AA + best practice) dijalankan di halaman publik, operator,
 - Foto bukti serah terima membawa geotag: koordinat GPS perangkat (izin lokasi diminta saat foto dipilih) beserta akurasinya. Tanpa GPS, koordinat berupa perkiraan di sekitar kota tujuan dan diberi label "simulasi". Ops melihat koordinat penuh dengan tautan ke peta; halaman lacak publik membulatkannya ke 3 desimal (~110 m).
 - Peta tidak memakai routing jalan; posisi kurir bergerak lurus menuju tujuan.
 - Nama, telepon, dan alamat fiktif. Ikon dari Lucide (ISC), peta © OpenStreetMap.
+
+- Foto beranda dan header halaman publik berasal dari Unsplash (lisensi Unsplash) dan disimpan lokal sebagai WebP 480/960/1600 px di `public/photos/`. Dibuat ulang dengan `python3 scripts/fetch-photos.py` (butuh Pillow); daftar ID foto ada di skrip itu. Foto hanya ilustrasi suasana, bukan dokumentasi layanan nyata.

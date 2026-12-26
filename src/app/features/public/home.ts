@@ -8,6 +8,7 @@ import { Labels } from '../../core/services/labels';
 import { WorldStore } from '../../core/services/world.store';
 import { Icon } from '../../shared/components/icon';
 import { IconName } from '../../shared/icon-data';
+import { Photo, PhotoName } from '../../shared/components/photo';
 import { StatCard } from '../../shared/components/stat-card';
 import { QuickRate } from './quick-rate';
 import { ResiSearch } from './resi-search';
@@ -17,30 +18,20 @@ const SERVICE_ICON: Record<ServiceId, IconName> = { 'same-day': 'zap', express: 
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, Icon, StatCard, QuickRate, ResiSearch],
+  imports: [RouterLink, Icon, Photo, StatCard, QuickRate, ResiSearch],
   template: `
-    <section class="relative overflow-hidden bg-hero text-white" aria-labelledby="hero-title">
-      <div class="page relative grid items-center gap-10 pb-28 pt-12 sm:pt-20 lg:grid-cols-[1.1fr_1fr] lg:pb-36">
-        <div>
+    <section class="relative isolate overflow-hidden bg-hero text-white" aria-labelledby="hero-title">
+      <app-photo name="truck-mountain" class="absolute inset-0 -z-20" sizes="100vw" [eager]="true" position="60% 50%" />
+      <div class="absolute inset-0 -z-10 bg-gradient-to-r from-hero/95 via-hero/60 to-transparent max-lg:bg-hero/75" aria-hidden="true"></div>
+      <div class="page relative pb-28 pt-14 sm:pt-24 lg:pb-40">
         <h1 id="hero-title" class="max-w-2xl text-5xl sm:text-7xl lg:text-[5.5rem]">
           <span class="u-solid">{{ i18n.x('Kirim.', 'Send.') }}</span>
           <span class="u-dash ms-2 sm:ms-4">{{ i18n.x('Lacak.', 'Track.') }}</span>
           <span class="u-dot ms-2 sm:ms-4">{{ i18n.x('Terima.', 'Receive.') }}</span>
         </h1>
-        <p class="mt-6 max-w-lg text-lg text-white/75">{{ i18n.x('Laju menghubungkan 10 kota lewat hub, truk, dan pesawat. Semua bergerak sungguhan di simulasi: lacak paketnya, lalu coba jadi operator atau kurir.', 'Laju links 10 cities through hubs, trucks and planes. Everything really moves in the simulation: track a parcel, then try being the operator or the courier.') }}</p>
-        <div class="mt-9 max-w-2xl rounded-[28px] bg-surface p-5 text-ink sm:p-6"><app-resi-search /></div>
-        <p class="mt-4 text-sm text-white/60">{{ i18n.x('Demo portofolio, semua data fiktif.', 'Portfolio demo, all data fictional.') }}</p>
-        </div>
-        <div class="hidden lg:block" aria-hidden="true">
-      <svg class="h-auto w-full" viewBox="0 0 720 420" aria-hidden="true">
-            @for (r of routes; track r.id) { <path [attr.d]="r.d" fill="none" stroke="#ff7a1a" stroke-width="2" stroke-linecap="round" class="route-line" opacity="0.85" /> }
-            @for (h of dots; track h.id) {
-              <circle [attr.cx]="h.x" [attr.cy]="h.y" r="12" fill="#ff7a1a" opacity="0.25" />
-              <circle [attr.cx]="h.x" [attr.cy]="h.y" r="6" fill="#fff" />
-              @if (h.show) { <text [attr.x]="h.anchor === 'end' ? h.x - 14 : h.x + 14" [attr.y]="h.y + 5" [attr.text-anchor]="h.anchor" fill="#fff" fill-opacity="0.7" font-size="15" font-weight="600">{{ h.city }}</text> }
-            }
-          </svg>
-        </div>
+        <p class="mt-6 max-w-lg text-lg text-white/80">{{ i18n.x('Laju menghubungkan 10 kota lewat hub, truk, dan pesawat. Semua bergerak sungguhan di simulasi: lacak paketnya, lalu coba jadi operator atau kurir.', 'Laju links 10 cities through hubs, trucks and planes. Everything really moves in the simulation: track a parcel, then try being the operator or the courier.') }}</p>
+        <div class="mt-9 max-w-2xl rounded-[28px] bg-surface p-5 text-ink shadow-[0_20px_60px_rgb(0_0_0/0.35)] sm:p-6"><app-resi-search /></div>
+        <p class="mt-4 text-sm text-white/70">{{ i18n.x('Demo portofolio, semua data fiktif.', 'Portfolio demo, all data fictional.') }}</p>
       </div>
     </section>
 
@@ -57,25 +48,29 @@ const SERVICE_ICON: Record<ServiceId, IconName> = { 'same-day': 'zap', express: 
 
     <section class="page py-16 sm:py-20"><app-quick-rate class="block" /></section>
 
-    <section class="page pb-16 sm:pb-24" aria-labelledby="services-title">
-      <div class="flex flex-wrap items-end justify-between gap-4">
-        <h2 id="services-title" class="max-w-xl text-4xl sm:text-5xl">{{ i18n.x('Empat layanan, satu resi', 'Four services, one tracking number') }}</h2>
-        <a routerLink="/tarif" class="btn-ghost">{{ i18n.x('Bandingkan tarif', 'Compare rates') }}</a>
+    <section class="bg-accent-soft/60 py-16 sm:py-24" aria-labelledby="services-title">
+      <div class="page">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <h2 id="services-title" class="max-w-xl text-4xl sm:text-5xl">{{ i18n.x('Empat layanan, satu resi', 'Four services, one tracking number') }}</h2>
+          <a routerLink="/tarif" class="btn-ghost">{{ i18n.x('Bandingkan tarif', 'Compare rates') }}</a>
+        </div>
+        <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          @for (s of services(); track s.id) {
+            <li class="flex flex-col overflow-hidden rounded-3xl bg-surface">
+              <app-photo [name]="s.photo" class="h-44" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
+              <div class="flex flex-1 flex-col p-6" [class]="s.bg">
+                <h3 class="flex items-center gap-2.5 text-2xl"><span class="grid h-10 w-10 place-items-center rounded-xl bg-surface" [class]="s.fg"><app-icon [name]="s.icon" [size]="20" /></span>{{ labels.service(s.id) }}</h3>
+                <p class="mt-3 text-sm text-muted">{{ labels.serviceTagline(s.id) }}</p>
+                <dl class="mt-5 space-y-2 border-t border-ink/10 pt-4 text-sm">
+                  <div class="flex justify-between gap-2"><dt class="text-muted">{{ i18n.x('Mulai dari', 'From') }}</dt><dd class="font-semibold tabular-nums">{{ i18n.idr(s.from) }}</dd></div>
+                  <div class="flex justify-between gap-2"><dt class="text-muted">{{ i18n.x('Estimasi', 'Estimate') }}</dt><dd class="font-semibold">{{ s.eta }}</dd></div>
+                  <div class="flex justify-between gap-2"><dt class="text-muted">{{ i18n.x('Berat', 'Weight') }}</dt><dd class="font-semibold">{{ s.min }}–{{ i18n.kg(s.max) }}</dd></div>
+                </dl>
+              </div>
+            </li>
+          }
+        </ul>
       </div>
-      <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        @for (s of services(); track s.id) {
-          <li class="flex flex-col rounded-3xl p-6" [class]="s.bg">
-            <span class="grid h-12 w-12 place-items-center rounded-2xl bg-surface" [class]="s.fg"><app-icon [name]="s.icon" [size]="24" /></span>
-            <h3 class="mt-6 text-2xl">{{ labels.service(s.id) }}</h3>
-            <p class="mt-1.5 text-sm text-muted">{{ labels.serviceTagline(s.id) }}</p>
-            <dl class="mt-6 space-y-2 border-t border-ink/10 pt-4 text-sm">
-              <div class="flex justify-between gap-2"><dt class="text-muted">{{ i18n.x('Mulai dari', 'From') }}</dt><dd class="font-semibold tabular-nums">{{ i18n.idr(s.from) }}</dd></div>
-              <div class="flex justify-between gap-2"><dt class="text-muted">{{ i18n.x('Estimasi', 'Estimate') }}</dt><dd class="font-semibold">{{ s.eta }}</dd></div>
-              <div class="flex justify-between gap-2"><dt class="text-muted">{{ i18n.x('Berat', 'Weight') }}</dt><dd class="font-semibold">{{ s.min }}–{{ i18n.kg(s.max) }}</dd></div>
-            </dl>
-          </li>
-        }
-      </ul>
     </section>
 
     <section class="bg-sunken py-16 sm:py-24" aria-labelledby="how-title">
@@ -111,19 +106,25 @@ const SERVICE_ICON: Record<ServiceId, IconName> = { 'same-day': 'zap', express: 
       </ul>
     </section>
 
-    <section class="page pb-16 sm:pb-24" aria-labelledby="stats-title">
-      <h2 id="stats-title" class="max-w-2xl text-4xl sm:text-5xl">{{ i18n.x('Angka dari simulasi yang sedang berjalan', 'Numbers from the running simulation') }}</h2>
-      <div class="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-5">
-        <app-stat [label]="i18n.x('Paket terkirim', 'Parcels delivered')" [value]="i18n.num(stats().delivered)" tone="ok" />
-        <app-stat [label]="i18n.x('Sedang di jalan', 'On the move')" [value]="i18n.num(stats().moving)" tone="info" />
-        <app-stat [label]="i18n.x('Kurir bertugas', 'Couriers on duty')" [value]="i18n.num(stats().couriers)" tone="accent" />
-        <app-stat [label]="i18n.x('Tepat waktu', 'On time')" [value]="stats().onTime + '%'" tone="ok" />
-        <app-stat class="col-span-2 lg:col-span-1" [label]="i18n.x('Hub aktif', 'Active hubs')" [value]="hubs.length" tone="brand" />
+    <section class="relative isolate overflow-hidden py-16 text-white sm:py-24" aria-labelledby="stats-title">
+      <app-photo name="container-ship" class="absolute inset-0 -z-20" sizes="100vw" position="center 60%" />
+      <div class="absolute inset-0 -z-10 bg-hero/65" aria-hidden="true"></div>
+      <div class="page">
+        <h2 id="stats-title" class="max-w-2xl text-4xl sm:text-5xl">{{ i18n.x('Angka dari simulasi yang sedang berjalan', 'Numbers from the running simulation') }}</h2>
+        <div class="mt-10 grid grid-cols-2 gap-4 text-ink lg:grid-cols-5">
+          <app-stat [label]="i18n.x('Paket terkirim', 'Parcels delivered')" [value]="i18n.num(stats().delivered)" tone="ok" />
+          <app-stat [label]="i18n.x('Sedang di jalan', 'On the move')" [value]="i18n.num(stats().moving)" tone="info" />
+          <app-stat [label]="i18n.x('Kurir bertugas', 'Couriers on duty')" [value]="i18n.num(stats().couriers)" tone="accent" />
+          <app-stat [label]="i18n.x('Tepat waktu', 'On time')" [value]="stats().onTime + '%'" tone="ok" />
+          <app-stat class="col-span-2 lg:col-span-1" [label]="i18n.x('Hub aktif', 'Active hubs')" [value]="hubs.length" tone="brand" />
+        </div>
       </div>
     </section>
 
-    <section class="page pb-16 sm:pb-24" aria-labelledby="demo-title">
-      <div class="relative overflow-hidden rounded-[32px] bg-hero p-8 text-white sm:p-14">
+    <section class="page py-16 sm:py-24" aria-labelledby="demo-title">
+      <div class="relative isolate overflow-hidden rounded-[32px] bg-hero p-8 text-white sm:p-14">
+        <app-photo name="van-parcels" class="absolute inset-0 -z-20" sizes="100vw" />
+        <div class="absolute inset-0 -z-10 bg-hero/75" aria-hidden="true"></div>
         <h2 id="demo-title" class="max-w-xl text-4xl sm:text-5xl">{{ i18n.x('Coba demonya', 'Try the demo') }}</h2>
         <p class="mt-4 max-w-xl text-white/70">{{ i18n.x('Tanpa kata sandi. Tindakan di satu peran langsung terlihat di peran lain, termasuk di halaman lacak ini.', 'No password. What you do in one role shows up in the others, including on these tracking pages.') }}</p>
         <div class="mt-10 grid gap-4 md:grid-cols-2">
@@ -165,16 +166,6 @@ export default class Home {
   protected readonly labels = inject(Labels);
   private readonly store = inject(WorldStore);
   protected readonly hubs = HUBS;
-  private static readonly PROJ = (lat: number, lng: number) => ({ x: ((lng - 96.5) / 25) * 720, y: ((5 - lat) / 14.5) * 420 });
-  protected readonly dots = HUBS.map((h) => ({ id: h.id, city: h.city, show: ['MDN', 'PLM', 'JKT', 'SUB', 'DPS', 'UPG'].includes(h.id), anchor: ['JKT', 'UPG'].includes(h.id) ? 'end' : 'start', ...Home.PROJ(h.lat, h.lng) }));
-  protected readonly routes = ([['JKT', 'MDN'], ['JKT', 'PLM'], ['JKT', 'BDG'], ['JKT', 'SMG'], ['JKT', 'YOG'], ['JKT', 'SUB'], ['SUB', 'MLG'], ['SUB', 'DPS'], ['SUB', 'UPG'], ['MDN', 'PLM']] as const).map(([a, b]) => {
-    const p = this.dots.find((d) => d.id === a)!;
-    const q = this.dots.find((d) => d.id === b)!;
-    const mx = (p.x + q.x) / 2;
-    const my = (p.y + q.y) / 2 - Math.hypot(q.x - p.x, q.y - p.y) * 0.18;
-    return { id: a + b, d: `M${p.x} ${p.y} Q${mx} ${my} ${q.x} ${q.y}` };
-  });
-
   protected readonly features = computed(() => {
     const x = this.i18n.x.bind(this.i18n);
     return [
@@ -203,11 +194,11 @@ export default class Home {
     return HUBS.map((h) => ({ id: h.id, city: h.city, province: h.province, count: counts.get(h.id) ?? 0, ...Home.REGION[h.id] }));
   });
 
-  private static readonly SVC: Record<ServiceId, { bg: string; fg: string }> = {
-    'same-day': { bg: 'bg-svc-sameday-soft', fg: 'text-svc-sameday' },
-    express: { bg: 'bg-svc-express-soft', fg: 'text-svc-express' },
-    regular: { bg: 'bg-svc-regular-soft', fg: 'text-svc-regular' },
-    cargo: { bg: 'bg-svc-cargo-soft', fg: 'text-svc-cargo' },
+  private static readonly SVC: Record<ServiceId, { bg: string; fg: string; photo: PhotoName }> = {
+    'same-day': { bg: 'bg-svc-sameday-soft', fg: 'text-svc-sameday', photo: 'handoff' },
+    express: { bg: 'bg-svc-express-soft', fg: 'text-svc-express', photo: 'warehouse-yellow' },
+    regular: { bg: 'bg-svc-regular-soft', fg: 'text-svc-regular', photo: 'truck-road' },
+    cargo: { bg: 'bg-svc-cargo-soft', fg: 'text-svc-cargo', photo: 'port-aerial' },
   };
 
   protected readonly services = computed(() =>

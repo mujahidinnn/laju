@@ -6,15 +6,15 @@ import { Labels } from '../../core/services/labels';
 import { SessionService } from '../../core/services/session.service';
 import { WorldStore } from '../../core/services/world.store';
 import { Avatar } from '../../shared/components/avatar';
+import { PageBanner } from '../../shared/components/page-banner';
 import { Icon } from '../../shared/components/icon';
 
 @Component({
   selector: 'app-login',
-  imports: [Icon, Avatar],
+  imports: [PageBanner, Icon, Avatar],
   template: `
-    <section class="page py-10 sm:py-14">
-      <h1 class="text-3xl sm:text-4xl">{{ i18n.x('Coba Laju sebagai…', 'Try Laju as…') }}</h1>
-      <p class="mt-2 max-w-2xl text-muted">{{ i18n.x('Tanpa kata sandi. Ini demo: pilih peran, lalu semua yang kamu lakukan langsung tampak di peran lain (misalnya bukti serah terima dari kurir muncul di halaman lacak).', 'No password. It is a demo: pick a role, and everything you do shows up for the other roles (for example a proof of delivery from the courier appears on the tracking page).') }}</p>
+        <app-page-banner photo="van-parcels" titleId="page-title" [title]="i18n.x('Coba Laju sebagai…', 'Try Laju as…')" [text]="i18n.x('Tanpa kata sandi. Ini demo: pilih peran, lalu semua yang kamu lakukan langsung tampak di peran lain (misalnya bukti serah terima dari kurir muncul di halaman lacak).', 'No password. It is a demo: pick a role, and everything you do shows up for the other roles (for example a proof of delivery from the courier appears on the tracking page).')" position="center 40%" />
+    <section class="page py-8 sm:py-10">
 
       <div class="mt-8 grid gap-5 lg:grid-cols-2">
         <article class="card card-pad" [class.ring-2]="untuk() === 'ops'" [class.ring-accent]="untuk() === 'ops'">

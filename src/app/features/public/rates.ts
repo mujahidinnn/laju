@@ -11,6 +11,7 @@ import { HubId, ServiceId } from '../../core/models/types';
 import { I18nService } from '../../core/services/i18n.service';
 import { Labels } from '../../core/services/labels';
 import { WorldStore } from '../../core/services/world.store';
+import { PageBanner } from '../../shared/components/page-banner';
 import { Icon } from '../../shared/components/icon';
 import { IconName } from '../../shared/icon-data';
 import { Offer, buildOffers, daysText, pickBest } from './rate-utils';
@@ -21,11 +22,10 @@ const HUB_IDS = new Set<string>(HUBS.map((h) => h.id));
 
 @Component({
   selector: 'app-rates',
-  imports: [ReactiveFormsModule, RouterLink, Icon, ZoneTable],
+  imports: [PageBanner, ReactiveFormsModule, RouterLink, Icon, ZoneTable],
   template: `
-    <section class="page py-8 sm:py-12" aria-labelledby="rates-title">
-      <h1 id="rates-title" class="text-3xl sm:text-4xl">{{ i18n.x('Cek tarif pengiriman', 'Shipping rates') }}</h1>
-      <p class="mt-2 max-w-2xl text-muted">{{ i18n.x('Bandingkan keempat layanan untuk paket yang sama. Harga dihitung langsung dari tabel tarif jaringan.', 'Compare all four services for the same parcel. Prices are computed live from the network tariff table.') }}</p>
+        <app-page-banner photo="warehouse-yellow" titleId="rates-title" [title]="i18n.x('Cek tarif pengiriman', 'Shipping rates')" [text]="i18n.x('Bandingkan keempat layanan untuk paket yang sama. Harga dihitung langsung dari tabel tarif jaringan.', 'Compare all four services for the same parcel. Prices are computed live from the network tariff table.')" position="center 40%" />
+    <section class="page py-8 sm:py-10">
 
       <div class="mt-8 grid gap-8 lg:grid-cols-[22rem_1fr]">
         <form [formGroup]="form" novalidate class="card card-pad h-fit space-y-4" [attr.aria-label]="i18n.x('Data paket', 'Parcel details')">
