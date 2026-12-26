@@ -8,6 +8,7 @@ import { Labels } from '../../core/services/labels';
 import { WorldStore } from '../../core/services/world.store';
 import { Icon } from '../../shared/components/icon';
 import { IconName } from '../../shared/icon-data';
+import { Reveal } from '../../shared/directives/reveal';
 import { Photo, PhotoName } from '../../shared/components/photo';
 import { StatCard } from '../../shared/components/stat-card';
 import { QuickRate } from './quick-rate';
@@ -18,10 +19,10 @@ const SERVICE_ICON: Record<ServiceId, IconName> = { 'same-day': 'zap', express: 
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, Icon, Photo, StatCard, QuickRate, ResiSearch],
+  imports: [RouterLink, Icon, Photo, Reveal, StatCard, QuickRate, ResiSearch],
   template: `
     <section class="relative isolate overflow-hidden bg-hero text-white" aria-labelledby="hero-title">
-      <app-photo name="truck-mountain" class="absolute inset-0 -z-20" sizes="100vw" [eager]="true" position="60% 50%" />
+      <app-photo name="port-aerial" class="absolute inset-0 -z-20" sizes="100vw" [eager]="true" position="60% 50%" />
       <div class="absolute inset-0 -z-10 bg-gradient-to-r from-hero/95 via-hero/60 to-transparent max-lg:bg-hero/75" aria-hidden="true"></div>
       <div class="page relative pb-28 pt-14 sm:pt-24 lg:pb-40">
         <h1 id="hero-title" class="max-w-2xl text-5xl sm:text-7xl lg:text-[5.5rem]">
@@ -38,7 +39,7 @@ const SERVICE_ICON: Record<ServiceId, IconName> = { 'same-day': 'zap', express: 
     <section class="page relative -mt-14 sm:-mt-16" aria-label="{{ i18n.x('Keunggulan', 'Highlights') }}">
       <ul class="grid gap-x-6 gap-y-5 rounded-[28px] bg-surface p-6 shadow-[0_12px_40px_rgb(var(--shadow)/0.10)] sm:grid-cols-2 sm:p-7 lg:grid-cols-4">
         @for (f of features(); track f.title) {
-          <li class="flex items-start gap-3.5">
+          <li class="flex items-start gap-3.5" [reveal]="$index * 90">
             <span class="grid h-11 w-11 shrink-0 place-items-center rounded-2xl" [class]="f.bg"><app-icon [name]="f.icon" [size]="22" /></span>
             <span><span class="block font-semibold">{{ f.title }}</span><span class="mt-0.5 block text-sm text-muted">{{ f.text }}</span></span>
           </li>
@@ -46,17 +47,17 @@ const SERVICE_ICON: Record<ServiceId, IconName> = { 'same-day': 'zap', express: 
       </ul>
     </section>
 
-    <section class="page py-16 sm:py-20"><app-quick-rate class="block" /></section>
+    <section class="page py-16 sm:py-20" reveal><app-quick-rate class="block" /></section>
 
     <section class="bg-sunken py-16 sm:py-24" aria-labelledby="services-title">
       <div class="page">
         <div class="flex flex-wrap items-end justify-between gap-4">
-          <h2 id="services-title" class="max-w-xl text-4xl sm:text-5xl">{{ i18n.x('Empat layanan, satu resi', 'Four services, one tracking number') }}</h2>
+          <h2 id="services-title" reveal class="max-w-xl text-4xl sm:text-5xl">{{ i18n.x('Empat layanan, satu resi', 'Four services, one tracking number') }}</h2>
           <a routerLink="/tarif" class="btn-ghost">{{ i18n.x('Bandingkan tarif', 'Compare rates') }}</a>
         </div>
         <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           @for (s of services(); track s.id) {
-            <li class="flex flex-col overflow-hidden rounded-3xl bg-surface">
+            <li class="flex flex-col overflow-hidden rounded-3xl bg-surface" [reveal]="$index * 100">
               <app-photo [name]="s.photo" class="h-44" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
               <div class="flex flex-1 flex-col p-6" [class]="s.bg">
                 <h3 class="flex items-center gap-2.5 text-2xl"><span class="grid h-10 w-10 place-items-center rounded-xl bg-surface" [class]="s.fg"><app-icon [name]="s.icon" [size]="20" /></span>{{ labels.service(s.id) }}</h3>
@@ -75,10 +76,10 @@ const SERVICE_ICON: Record<ServiceId, IconName> = { 'same-day': 'zap', express: 
 
     <section class="bg-sunken py-16 sm:py-24" aria-labelledby="how-title">
       <div class="page">
-        <h2 id="how-title" class="max-w-2xl text-4xl sm:text-5xl">{{ i18n.x('Dari pintu ke pintu dalam empat langkah', 'Door to door in four steps') }}</h2>
+        <h2 id="how-title" reveal class="max-w-2xl text-4xl sm:text-5xl">{{ i18n.x('Dari pintu ke pintu dalam empat langkah', 'Door to door in four steps') }}</h2>
         <ol class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           @for (st of steps(); track st.icon; let i = $index) {
-            <li class="relative rounded-3xl bg-surface p-6">
+            <li class="relative rounded-3xl bg-surface p-6" [reveal]="$index * 100">
               <span class="grid h-11 w-11 place-items-center rounded-full text-lg font-bold text-white" [class]="st.dot" aria-hidden="true">{{ i + 1 }}</span>
               <h3 class="mt-5 text-2xl">{{ st.title }}</h3>
               <p class="mt-2 text-sm text-muted">{{ st.text }}</p>
@@ -91,14 +92,14 @@ const SERVICE_ICON: Record<ServiceId, IconName> = { 'same-day': 'zap', express: 
     <section class="page py-16 sm:py-24" aria-labelledby="hubs-title">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 id="hubs-title" class="text-4xl sm:text-5xl">{{ i18n.x('10 hub dari Medan sampai Makassar', '10 hubs from Medan to Makassar') }}</h2>
+          <h2 id="hubs-title" reveal class="text-4xl sm:text-5xl">{{ i18n.x('10 hub dari Medan sampai Makassar', '10 hubs from Medan to Makassar') }}</h2>
           <p class="mt-3 max-w-xl text-muted">{{ i18n.x('Paket antarkota dikumpulkan di hub asal, naik truk atau pesawat (Express di atas 600 km), disortir di hub tujuan, lalu diantar kurir lokal.', 'Intercity parcels are gathered at the origin hub, ride a truck or plane (Express beyond 600 km), get sorted at the destination hub, then go out with a local courier.') }}</p>
         </div>
         <a routerLink="/jangkauan" class="btn-primary">{{ i18n.x('Lihat jangkauan dan waktu tempuh', 'See coverage and transit times') }}</a>
       </div>
       <ul class="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-5">
         @for (h of hubTiles(); track h.id) {
-          <li class="flex min-h-40 flex-col justify-between rounded-3xl p-5" [class]="h.bg">
+          <li class="flex min-h-40 flex-col justify-between rounded-3xl p-5" [class]="h.bg" [reveal]="($index % 5) * 70">
             <span class="text-xs font-semibold opacity-90">{{ h.region }}</span>
             <span><span class="block text-2xl font-semibold tracking-tight">{{ h.city }}</span><span class="mt-0.5 block text-sm opacity-90">{{ h.province }}</span><span class="mt-3 block text-sm font-bold">{{ i18n.num(h.count) }} {{ i18n.x('paket', 'parcels') }}</span></span>
           </li>
@@ -110,13 +111,13 @@ const SERVICE_ICON: Record<ServiceId, IconName> = { 'same-day': 'zap', express: 
       <app-photo name="container-ship" class="absolute inset-0 -z-20" sizes="100vw" position="center 60%" />
       <div class="absolute inset-0 -z-10 bg-hero/65" aria-hidden="true"></div>
       <div class="page">
-        <h2 id="stats-title" class="max-w-2xl text-4xl sm:text-5xl">{{ i18n.x('Angka dari simulasi yang sedang berjalan', 'Numbers from the running simulation') }}</h2>
+        <h2 id="stats-title" reveal class="max-w-2xl text-4xl sm:text-5xl">{{ i18n.x('Angka dari simulasi yang sedang berjalan', 'Numbers from the running simulation') }}</h2>
         <div class="mt-10 grid grid-cols-2 gap-4 text-ink lg:grid-cols-5">
-          <app-stat [solid]="true" [label]="i18n.x('Paket terkirim', 'Parcels delivered')" [value]="i18n.num(stats().delivered)" tone="ok" />
-          <app-stat [solid]="true" [label]="i18n.x('Sedang di jalan', 'On the move')" [value]="i18n.num(stats().moving)" tone="info" />
-          <app-stat [solid]="true" [label]="i18n.x('Kurir bertugas', 'Couriers on duty')" [value]="i18n.num(stats().couriers)" tone="accent" />
-          <app-stat [solid]="true" [label]="i18n.x('Tepat waktu', 'On time')" [value]="stats().onTime + '%'" tone="ok" />
-          <app-stat [solid]="true" class="col-span-2 lg:col-span-1" [label]="i18n.x('Hub aktif', 'Active hubs')" [value]="hubs.length" tone="brand" />
+          <app-stat [solid]="true" [animate]="true" [label]="i18n.x('Paket terkirim', 'Parcels delivered')" [value]="i18n.num(stats().delivered)" tone="ok" />
+          <app-stat [solid]="true" [animate]="true" [label]="i18n.x('Sedang di jalan', 'On the move')" [value]="i18n.num(stats().moving)" tone="info" />
+          <app-stat [solid]="true" [animate]="true" [label]="i18n.x('Kurir bertugas', 'Couriers on duty')" [value]="i18n.num(stats().couriers)" tone="accent" />
+          <app-stat [solid]="true" [animate]="true" [label]="i18n.x('Tepat waktu', 'On time')" [value]="stats().onTime + '%'" tone="ok" />
+          <app-stat [solid]="true" [animate]="true" class="col-span-2 lg:col-span-1" [label]="i18n.x('Hub aktif', 'Active hubs')" [value]="hubs.length" tone="brand" />
         </div>
       </div>
     </section>
@@ -125,7 +126,7 @@ const SERVICE_ICON: Record<ServiceId, IconName> = { 'same-day': 'zap', express: 
       <div class="relative isolate overflow-hidden rounded-[32px] bg-hero p-8 text-white sm:p-14">
         <app-photo name="van-parcels" class="absolute inset-0 -z-20" sizes="100vw" />
         <div class="absolute inset-0 -z-10 bg-hero/75" aria-hidden="true"></div>
-        <h2 id="demo-title" class="max-w-xl text-4xl sm:text-5xl">{{ i18n.x('Coba demonya', 'Try the demo') }}</h2>
+        <h2 id="demo-title" reveal class="max-w-xl text-4xl sm:text-5xl">{{ i18n.x('Coba demonya', 'Try the demo') }}</h2>
         <p class="mt-4 max-w-xl text-white/70">{{ i18n.x('Tanpa kata sandi. Tindakan di satu peran langsung terlihat di peran lain, termasuk di halaman lacak ini.', 'No password. What you do in one role shows up in the others, including on these tracking pages.') }}</p>
         <div class="mt-10 grid gap-4 md:grid-cols-2">
           <a routerLink="/masuk" [queryParams]="{ untuk: 'ops' }" class="group flex flex-col rounded-3xl bg-white/10 p-6 transition-colors hover:bg-white/15">
@@ -146,7 +147,7 @@ const SERVICE_ICON: Record<ServiceId, IconName> = { 'same-day': 'zap', express: 
 
     <section class="page pb-20 sm:pb-28" aria-labelledby="faq-title">
       <div class="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
-        <h2 id="faq-title" class="text-4xl sm:text-5xl">{{ i18n.x('Pertanyaan yang sering muncul', 'Frequently asked questions') }}</h2>
+        <h2 id="faq-title" reveal class="text-4xl sm:text-5xl">{{ i18n.x('Pertanyaan yang sering muncul', 'Frequently asked questions') }}</h2>
         <div class="divide-y divide-line border-y border-line">
           @for (f of faq(); track f.q) {
             <details class="group py-1">
@@ -169,10 +170,10 @@ export default class Home {
   protected readonly features = computed(() => {
     const x = this.i18n.x.bind(this.i18n);
     return [
-      { icon: 'map-pin' as IconName, bg: 'bg-brand text-brand-on', title: x('Lacak langsung', 'Live tracking'), text: x('Posisi paket di peta, diperbarui tiap detik simulasi.', 'Parcel position on the map, updated every simulated second.') },
-      { icon: 'camera' as IconName, bg: 'bg-accent text-accent-on', title: x('Bukti bergeotag', 'Geotagged proof'), text: x('Tanda tangan dan foto serah terima lengkap dengan lokasi.', 'Signature and photo at handover, with location.') },
-      { icon: 'banknote' as IconName, bg: 'bg-svc-regular text-svc-regular-on', title: x('COD dan asuransi', 'COD and insurance'), text: x('Tagih tunai di tujuan, lindungi barang bernilai.', 'Collect cash on delivery, protect valuable goods.') },
-      { icon: 'timer' as IconName, bg: 'bg-svc-sameday text-svc-sameday-on', title: x('Estimasi jujur', 'Honest estimates'), text: x('Waktu tiba dihitung dari jarak, moda, dan jam kerja hub.', 'Arrival time from distance, mode and hub hours.') },
+      { icon: 'live-pin' as IconName, bg: 'bg-brand text-brand-on', title: x('Lacak langsung', 'Live tracking'), text: x('Posisi paket di peta, diperbarui tiap detik simulasi.', 'Parcel position on the map, updated every simulated second.') },
+      { icon: 'geo-shot' as IconName, bg: 'bg-accent text-accent-on', title: x('Bukti bergeotag', 'Geotagged proof'), text: x('Tanda tangan dan foto serah terima lengkap dengan lokasi.', 'Signature and photo at handover, with location.') },
+      { icon: 'cod-box' as IconName, bg: 'bg-svc-regular text-svc-regular-on', title: x('COD dan asuransi', 'COD and insurance'), text: x('Tagih tunai di tujuan, lindungi barang bernilai.', 'Collect cash on delivery, protect valuable goods.') },
+      { icon: 'honest-clock' as IconName, bg: 'bg-svc-sameday text-svc-sameday-on', title: x('Estimasi jujur', 'Honest estimates'), text: x('Waktu tiba dihitung dari jarak, moda, dan jam kerja hub.', 'Arrival time from distance, mode and hub hours.') },
     ];
   });
 
