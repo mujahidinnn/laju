@@ -39,14 +39,14 @@ import { LangSwitch, ThemeToggle } from '../../shared/components/prefs';
       </nav>
     </header>
     <main #main tabindex="-1" class="min-h-[70vh] outline-none"><router-outlet /></main>
-    <footer class="mt-16 border-t border-line bg-surface no-print">
+    <footer class="mt-0 bg-side text-white no-print">
       <div class="page grid gap-8 py-10 sm:grid-cols-3">
         <div>
           <p class="flex items-center gap-2 text-lg font-bold"><app-logo [size]="26" />Laju</p>
-          <p class="mt-3 max-w-xs text-sm text-muted">{{ i18n.x('Platform logistik pengiriman paket antarkota. Ini prototipe untuk portofolio: semua pesanan, kurir, dan paket adalah data fiktif.', 'Intercity parcel logistics platform. A portfolio prototype: every order, courier and parcel is fictional.') }}</p>
+          <p class="mt-3 max-w-xs text-sm text-white/70">{{ i18n.x('Platform logistik pengiriman paket antarkota. Ini prototipe untuk portofolio: semua pesanan, kurir, dan paket adalah data fiktif.', 'Intercity parcel logistics platform. A portfolio prototype: every order, courier and parcel is fictional.') }}</p>
         </div>
         <nav [attr.aria-label]="i18n.x('Tautan', 'Links')">
-          <p class="text-xs font-bold text-muted">{{ i18n.x('Layanan', 'Services') }}</p>
+          <p class="text-xs font-semibold text-white/60">{{ i18n.x('Layanan', 'Services') }}</p>
           <ul class="mt-3 space-y-2 text-sm font-semibold">
             <li><a routerLink="/lacak" class="hover:underline">{{ i18n.x('Lacak paket', 'Track a parcel') }}</a></li>
             <li><a routerLink="/tarif" class="hover:underline">{{ i18n.x('Cek tarif', 'Check rates') }}</a></li>
@@ -54,14 +54,14 @@ import { LangSwitch, ThemeToggle } from '../../shared/components/prefs';
           </ul>
         </nav>
         <nav [attr.aria-label]="i18n.x('Demo', 'Demo')">
-          <p class="text-xs font-bold text-muted">{{ i18n.x('Coba demo', 'Try the demo') }}</p>
+          <p class="text-xs font-semibold text-white/60">{{ i18n.x('Coba demo', 'Try the demo') }}</p>
           <ul class="mt-3 space-y-2 text-sm font-semibold">
             <li><a routerLink="/masuk" [queryParams]="{ untuk: 'ops' }" class="hover:underline">{{ i18n.x('Konsol operator', 'Operator console') }}</a></li>
             <li><a routerLink="/masuk" [queryParams]="{ untuk: 'courier' }" class="hover:underline">{{ i18n.x('Aplikasi kurir', 'Courier app') }}</a></li>
           </ul>
         </nav>
       </div>
-      <p class="page border-t border-line py-4 text-xs text-muted">© 2026 Laju (demo). {{ i18n.x('Peta © OpenStreetMap. Nama dan nomor telepon fiktif.', 'Map © OpenStreetMap. Names and phone numbers are fictional.') }}</p>
+      <p class="page border-t border-white/10 py-4 text-xs text-white/60">© 2026 Laju (demo). {{ i18n.x('Peta © OpenStreetMap. Nama dan nomor telepon fiktif.', 'Map © OpenStreetMap. Names and phone numbers are fictional.') }}</p>
     </footer>
   `,
 })

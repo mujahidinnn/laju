@@ -3,8 +3,8 @@
 import { chromium } from '@playwright/test';
 import { writeFileSync } from 'node:fs';
 
-const NAVY = '#03030f';
-const ORANGE = '#6e87ff';
+const NAVY = '#142896';
+const ORANGE = '#ff7a1a';
 
 const mark = (size, { pad = 0, bg = true } = {}) => {
   const inner = size - pad * 2;
@@ -21,7 +21,7 @@ const og = (lang) => {
     ? { h: 'Kirim paket,<br>lacak sampai tujuan', s: 'Cek tarif, lacak resi di peta, konsol operator, dan aplikasi kurir dengan bukti serah terima.', tag: 'Demo portofolio · data fiktif' }
     : { h: 'Ship a parcel,<br>track it to the door', s: 'Rates, map tracking, a dispatch console and a courier app with proof of delivery.', tag: 'Portfolio demo · fictional data' };
   return `<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500..800&display=swap" rel="stylesheet">
-  <style>*{box-sizing:border-box;margin:0}body{width:1200px;height:630px;background:${NAVY};color:#fff;font-family:'Plus Jakarta Sans',system-ui,sans-serif;position:relative;overflow:hidden}
+  <style>*{box-sizing:border-box;margin:0}body{width:1200px;height:630px;background:#0a124a;color:#fff;font-family:'Plus Jakarta Sans',system-ui,sans-serif;position:relative;overflow:hidden}
   .wrap{position:absolute;inset:0;padding:72px 80px;display:flex;flex-direction:column;justify-content:space-between}
   .brand{display:flex;align-items:center;gap:16px;font-size:40px;font-weight:800}
   h1{font-size:92px;line-height:1.02;font-weight:600;letter-spacing:-3px}

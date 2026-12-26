@@ -22,22 +22,22 @@ interface NavItem {
   template: `
     <button type="button" class="btn-primary sr-only z-[80] focus:not-sr-only focus:fixed focus:start-2 focus:top-2" (click)="main.focus()">{{ i18n.x('Lompat ke konten', 'Skip to content') }}</button>
     <div class="min-h-screen lg:grid lg:grid-cols-[15rem_1fr]">
-      <aside class="no-print hidden border-e border-line bg-surface lg:block">
+      <aside class="no-print hidden bg-side text-white lg:block">
         <div class="sticky top-0 flex h-screen flex-col">
-          <a routerLink="/ops/dashboard" class="flex h-16 items-center gap-2 border-b border-line px-5">
-            <app-logo [size]="30" /><span class="text-lg font-semibold tracking-tight">Laju.</span><span class="chip-brand ms-1">Ops</span>
+          <a routerLink="/ops/dashboard" class="flex h-16 items-center gap-2 border-b border-white/10 px-5">
+            <app-logo [size]="30" /><span class="text-lg font-semibold tracking-tight">Laju.</span><span class="ms-1 rounded-full bg-white/15 px-2 py-0.5 text-xs font-semibold">Ops</span>
           </a>
           <nav class="flex-1 space-y-0.5 overflow-y-auto p-3" [attr.aria-label]="i18n.x('Navigasi operator', 'Operator navigation')">
             @for (n of items(); track n.to) {
-              <a [routerLink]="n.to" routerLinkActive="!bg-ink !text-canvas" class="flex items-center gap-3 rounded-full px-4 py-2.5 text-sm font-medium text-muted hover:bg-sunken hover:text-ink">
+              <a [routerLink]="n.to" routerLinkActive="!bg-accent !text-accent-on" class="flex items-center gap-3 rounded-full px-4 py-2.5 text-sm font-medium text-white/75 hover:bg-white/10 hover:text-white">
                 <app-icon [name]="n.icon" [size]="18" /><span class="flex-1">{{ n.label }}</span>
-                @if (n.badge) { <span class="rounded-full bg-accent px-2 py-0.5 text-[11px] font-bold text-accent-on">{{ n.badge }}</span> }
+                @if (n.badge) { <span class="rounded-full bg-white px-2 py-0.5 text-[11px] font-bold text-side">{{ n.badge }}</span> }
               </a>
             }
           </nav>
-          <div class="space-y-2 border-t border-line p-3">
-            <a routerLink="/" class="flex items-center gap-3 rounded-full px-4 py-2 text-sm font-medium text-muted hover:bg-sunken"><app-icon name="globe" [size]="18" />{{ i18n.x('Situs publik', 'Public site') }}</a>
-            <button type="button" class="flex w-full items-center gap-3 rounded-full px-4 py-2 text-sm font-medium text-muted hover:bg-sunken" (click)="logout()"><app-icon name="log-out" [size]="18" />{{ i18n.x('Keluar', 'Sign out') }}</button>
+          <div class="space-y-2 border-t border-white/10 p-3">
+            <a routerLink="/" class="flex items-center gap-3 rounded-full px-4 py-2 text-sm font-medium text-white/75 hover:bg-white/10 hover:text-white"><app-icon name="globe" [size]="18" />{{ i18n.x('Situs publik', 'Public site') }}</a>
+            <button type="button" class="flex w-full items-center gap-3 rounded-full px-4 py-2 text-sm font-medium text-white/75 hover:bg-white/10 hover:text-white" (click)="logout()"><app-icon name="log-out" [size]="18" />{{ i18n.x('Keluar', 'Sign out') }}</button>
           </div>
         </div>
       </aside>
@@ -53,7 +53,7 @@ interface NavItem {
           </div>
           <nav class="flex gap-1 overflow-x-auto px-3 pb-2 lg:hidden" [attr.aria-label]="i18n.x('Navigasi operator (ponsel)', 'Operator navigation (mobile)')">
             @for (n of items(); track n.to) {
-              <a [routerLink]="n.to" routerLinkActive="!bg-ink !text-canvas" class="flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium text-muted">
+              <a [routerLink]="n.to" routerLinkActive="!bg-brand !text-brand-on" class="flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium text-muted">
                 <app-icon [name]="n.icon" [size]="15" />{{ n.label }}@if (n.badge) { <span class="rounded-full bg-accent px-1.5 text-[11px] font-bold text-accent-on">{{ n.badge }}</span> }
               </a>
             }
