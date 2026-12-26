@@ -14,7 +14,7 @@ import { buildOffers, daysText, pickBest } from './rate-utils';
 @Component({
   selector: 'app-quick-rate',
   imports: [ReactiveFormsModule, RouterLink, Icon],
-  host: { class: 'block rounded-[28px] bg-brand p-6 text-brand-on sm:p-10 lg:grid lg:grid-cols-[1.3fr_1fr] lg:gap-12 [&_.label]:text-current [&_.label]:opacity-80' },
+  host: { class: 'block rounded-[28px] bg-brand p-6 text-brand-on sm:p-10 [&_.label]:text-current [&_.label]:opacity-80 lg:grid lg:grid-cols-[1.3fr_1fr] lg:gap-12' },
   template: `
     <div>
     <h2 class="text-3xl">{{ i18n.x('Cek ongkir cepat', 'Quick rate check') }}</h2>
@@ -46,10 +46,10 @@ import { buildOffers, daysText, pickBest } from './rate-utils';
           <p class="text-lg font-bold tabular-nums">{{ i18n.idr(b.fast.fee!.total) }}</p>
         </div>
       } @else {
-        <p class="bg-white/10 px-3 py-3 text-sm">{{ i18n.x('Isi berat yang valid untuk melihat harga.', 'Enter a valid weight to see prices.') }}</p>
+        <p class="bg-sunken px-3 py-3 text-sm text-muted">{{ i18n.x('Isi berat yang valid untuk melihat harga.', 'Enter a valid weight to see prices.') }}</p>
       }
     </div>
-    <a routerLink="/tarif" [queryParams]="{ dari: v().from, ke: v().to, berat: v().weight }" class="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-bold hover:underline">{{ i18n.x('Kalkulator tarif lengkap', 'Full rate calculator') }}<app-icon name="arrow-right" [size]="15" /></a>
+    <a routerLink="/tarif" [queryParams]="{ dari: v().from, ke: v().to, berat: v().weight }" class="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-brand hover:underline">{{ i18n.x('Kalkulator tarif lengkap', 'Full rate calculator') }}<app-icon name="arrow-right" [size]="15" /></a>
     </div>
   `,
 })
