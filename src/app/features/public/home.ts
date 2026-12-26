@@ -105,7 +105,7 @@ const SERVICE_ICON: Record<ServiceId, IconName> = { 'same-day': 'zap', express: 
         @for (h of hubTiles(); track h.id) {
           <li class="flex min-h-40 flex-col justify-between rounded-3xl p-5" [class]="h.bg">
             <span class="text-xs font-semibold text-muted">{{ h.region }}</span>
-            <span><span class="block text-2xl font-semibold tracking-tight">{{ h.city }}</span><span class="mt-0.5 block text-sm text-muted">{{ h.province }}</span><span class="mt-3 block text-sm font-semibold" [class]="h.fg">{{ i18n.num(h.count) }} {{ i18n.x('paket', 'parcels') }}</span></span>
+            <span><span class="block text-2xl font-semibold tracking-tight">{{ h.city }}</span><span class="mt-0.5 block text-sm text-muted">{{ h.province }}</span><span class="mt-3 block text-sm font-semibold text-ink">{{ i18n.num(h.count) }} {{ i18n.x('paket', 'parcels') }}</span></span>
           </li>
         }
       </ul>
