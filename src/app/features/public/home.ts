@@ -61,7 +61,7 @@ const SERVICE_ICON: Record<ServiceId, IconName> = { 'same-day': 'zap', express: 
               <app-photo [name]="s.photo" class="h-44" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
               <div class="flex flex-1 flex-col p-6" [class]="s.bg">
                 <h3 class="flex items-center gap-2.5 text-2xl"><span class="grid h-10 w-10 place-items-center rounded-xl bg-surface" [class]="s.fg"><app-icon [name]="s.icon" [size]="20" /></span>{{ labels.service(s.id) }}</h3>
-                <p class="mt-3 text-sm opacity-90">{{ labels.serviceTagline(s.id) }}</p>
+                <p class="mt-3 min-h-10 text-sm opacity-90">{{ labels.serviceTagline(s.id) }}</p>
                 <dl class="mt-5 space-y-2 border-t border-current/25 pt-4 text-sm">
                   <div class="flex justify-between gap-2"><dt class="opacity-90">{{ i18n.x('Mulai dari', 'From') }}</dt><dd class="font-bold tabular-nums">{{ i18n.idr(s.from) }}</dd></div>
                   <div class="flex justify-between gap-2"><dt class="opacity-90">{{ i18n.x('Estimasi', 'Estimate') }}</dt><dd class="font-bold">{{ s.eta }}</dd></div>
@@ -198,7 +198,7 @@ export default class Home {
   private static readonly SVC: Record<ServiceId, { bg: string; fg: string; photo: PhotoName }> = {
     'same-day': { bg: 'bg-svc-sameday text-svc-sameday-on', fg: 'text-svc-sameday', photo: 'handoff' },
     express: { bg: 'bg-svc-express text-svc-express-on', fg: 'text-svc-express', photo: 'plane-apron' },
-    regular: { bg: 'bg-svc-regular text-svc-regular-on', fg: '', photo: 'truck-road' },
+    regular: { bg: 'bg-svc-regular text-svc-regular-on', fg: 'text-svc-regular', photo: 'truck-road' },
     cargo: { bg: 'bg-svc-cargo text-svc-cargo-on', fg: 'text-svc-cargo', photo: 'cranes-red' },
   };
 
