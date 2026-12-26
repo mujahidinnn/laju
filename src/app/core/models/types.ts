@@ -69,6 +69,15 @@ export interface TrackingEvent {
   note?: string;
 }
 
+/** Where a photo was taken. `gps` is a device fix, `sim` is an estimate used when the device gave none. */
+export interface GeoTag {
+  lat: number;
+  lng: number;
+  /** Horizontal accuracy in metres, only for `gps`. */
+  accuracy?: number;
+  source: 'gps' | 'sim';
+}
+
 export interface ProofOfDelivery {
   at: number;
   recipient: string;
@@ -77,6 +86,8 @@ export interface ProofOfDelivery {
   signature: string;
   /** Optional JPEG data URL, only for deliveries confirmed by a person in the courier app. */
   photo?: string;
+  /** Geotag of `photo`. */
+  geo?: GeoTag;
   codCollected?: number;
 }
 

@@ -1,19 +1,19 @@
 import { Component, ElementRef, OnInit, computed, inject, input, output, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { FAIL_REASONS } from '../../core/domain/status';
-import { FailReason, ProofOfDelivery, Shipment } from '../../core/models/types';
+import { FailReason, GeoTag, ProofOfDelivery, Shipment } from '../../core/models/types';
 import { I18nService } from '../../core/services/i18n.service';
 import { Labels, RELATIONS } from '../../core/services/labels';
 import { Icon } from '../../shared/components/icon';
 import { SignaturePad } from '../../shared/components/signature-pad';
-import { ImageError, compressImage } from './image-compress';
+import { PhotoField } from './photo-field';
 
 export type Pod = Omit<ProofOfDelivery, 'at'>;
 
 /** Proof of delivery and failed-delivery forms. All input lives here, so the one-second world tick never touches it. */
 @Component({
   selector: 'app-pod-form',
-  imports: [ReactiveFormsModule, SignaturePad, Icon],
+  imports: [ReactiveFormsModule, SignaturePad, Icon, PhotoField],
   template: `
     <div class="mt-4 grid grid-cols-2 gap-1 rounded-xl bg-sunken p-1" role="group" [attr.aria-label]="i18n.x('Hasil pengantaran', 'Delivery outcome')">
       <button type="button" class="btn min-h-11" [class]="mode() === 'deliver' ? 'bg-surface text-ink shadow-card' : 'text-muted'" [attr.aria-pressed]="mode() === 'deliver'" (click)="mode.set('deliver')">{{ i18n.x('Berhasil diantar', 'Delivered') }}</button>
@@ -41,19 +41,7 @@ export type Pod = Omit<ProofOfDelivery, 'at'>;
           <app-signature-pad [value]="f.controls.signature.value" (valueChange)="f.controls.signature.setValue($event)" [label]="i18n.x('Area tanda tangan', 'Signature area')" />
           <p class="err" aria-live="polite">@if (bad('signature')) { {{ i18n.x('Tanda tangan wajib diisi.', 'A signature is required.') }} }</p>
         </div>
-        <div>
-          <label class="label" for="pod-photo">{{ i18n.x('Foto bukti (opsional)', 'Photo proof (optional)') }}</label>
-          <input id="pod-photo" type="file" accept="image/*" capture="environment" class="field file:mr-3 file:rounded-lg file:border-0 file:bg-sunken file:px-3 file:py-1.5 file:font-bold file:text-ink" (change)="pick($event)" aria-describedby="pod-photo-hint" />
-          <p id="pod-photo-hint" class="mt-1 text-xs text-muted">{{ i18n.x('Kamera ditolak atau tidak ada? Pilih dari galeri. Foto diperkecil otomatis.', 'Camera blocked or missing? Choose from the gallery. Photos are shrunk automatically.') }}</p>
-          @if (photoBusy()) { <p class="mt-1 text-sm text-muted" role="status">{{ i18n.x('Memproses foto…', 'Processing photo…') }}</p> }
-          @if (photoError()) { <p class="err" role="alert">{{ photoError() }}</p> }
-          @if (photo()) {
-            <div class="mt-2 flex items-center gap-3">
-              <img [src]="photo()" class="h-20 w-20 rounded-xl border border-line object-cover" [alt]="i18n.x('Pratinjau foto bukti', 'Proof photo preview')" />
-              <button type="button" class="btn-ghost btn-sm" (click)="photo.set('')">{{ i18n.x('Hapus foto', 'Remove photo') }}</button>
-            </div>
-          }
-        </div>
+        <div><app-photo-field fieldId="pod-photo" [geotag]="true" [fallback]="here()" [seed]="shipment().id" [label]="i18n.x('Foto bukti (opsional)', 'Photo proof (optional)')" [(photo)]="photo" [(geo)]="geo" /></div>
         @if (shipment().codIdr > 0) {
           <div>
             <label class="flex min-h-11 items-start gap-3 rounded-xl border border-line p-3">
@@ -81,7 +69,7 @@ export type Pod = Omit<ProofOfDelivery, 'at'>;
     }
 
     <div class="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-30 mx-auto max-w-md border-t border-line bg-surface/95 px-4 py-3 backdrop-blur">
-      <button type="submit" form="pod-form" [class]="mode() === 'deliver' ? 'btn-accent w-full' : 'btn-danger w-full'" [disabled]="busy() || photoBusy()">
+      <button type="submit" form="pod-form" [class]="mode() === 'deliver' ? 'btn-accent w-full' : 'btn-danger w-full'" [disabled]="busy()">
         <app-icon [name]="mode() === 'deliver' ? 'circle-check' : 'circle-x'" [size]="18" />{{ mode() === 'deliver' ? i18n.x('Konfirmasi pengantaran', 'Confirm delivery') : i18n.x('Laporkan gagal antar', 'Report failed delivery') }}
       </button>
     </div>
@@ -100,8 +88,8 @@ export class PodForm implements OnInit {
   protected readonly mode = signal<'deliver' | 'fail'>('deliver');
   protected readonly submitted = signal(false);
   protected readonly photo = signal('');
-  protected readonly photoBusy = signal(false);
-  protected readonly photoError = signal('');
+  protected readonly geo = signal<GeoTag | undefined>(undefined);
+  protected readonly here = computed(() => this.shipment().receiver);
   protected readonly reasons = computed(() => (Object.keys(FAIL_REASONS) as FailReason[]).filter((r) => r !== 'no-cod-cash' || this.shipment().codIdr > 0));
 
   private readonly fb = inject(FormBuilder).nonNullable;
@@ -125,23 +113,6 @@ export class PodForm implements OnInit {
     return c.invalid && (c.touched || this.submitted()) ? true : null;
   }
 
-  protected async pick(e: Event): Promise<void> {
-    const input = e.target as HTMLInputElement;
-    const file = input.files?.[0];
-    this.photoError.set('');
-    if (!file) return;
-    this.photoBusy.set(true);
-    try {
-      this.photo.set(await compressImage(file));
-    } catch (err) {
-      const big = err instanceof ImageError && err.message === 'size';
-      this.photoError.set(big ? this.i18n.x('Foto terlalu besar (maks. 30 MB). Pilih foto lain.', 'That photo is too large (30 MB max). Choose another.') : this.i18n.x('Foto tidak bisa dibaca. Pilih file gambar lain atau lanjut tanpa foto.', 'That photo could not be read. Choose another image or continue without one.'));
-    } finally {
-      this.photoBusy.set(false);
-      input.value = '';
-    }
-  }
-
   protected submit(): void {
     if (this.busy()) return;
     if (this.mode() === 'fail') {
@@ -156,6 +127,6 @@ export class PodForm implements OnInit {
       return;
     }
     const v = this.f.getRawValue();
-    this.delivered.emit({ recipient: v.recipient.trim(), relation: v.relation, signature: v.signature, photo: this.photo() || undefined });
+    this.delivered.emit({ recipient: v.recipient.trim(), relation: v.relation, signature: v.signature, photo: this.photo() || undefined, geo: this.photo() ? this.geo() : undefined });
   }
 }

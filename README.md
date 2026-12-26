@@ -8,7 +8,7 @@ Tiga area dalam satu aplikasi, datanya nyambung: tindakan kurir langsung tampak 
 |---|---|---|
 | Publik | `/`, `/lacak`, `/lacak/:resi`, `/tarif`, `/jangkauan` | Lacak resi dengan peta dan bukti serah terima, kalkulator tarif, jangkauan dan matriks waktu antar hub |
 | Operator | `/ops/*` | Dashboard, pesanan (filter, ekspor CSV, cetak label), pesanan baru (wizard), detail pesanan, dispatch drag-drop, peta langsung, linehaul, kurir, armada, COD, laporan, pengaturan (editor tarif) |
-| Kurir | `/kurir/*` | Aplikasi ponsel: tugas hari ini, mulai perjalanan, konfirmasi jemput (pindai QR label, foto paket), bukti serah terima (tanda tangan, foto, COD), gagal antar, setoran COD |
+| Kurir | `/kurir/*` | Aplikasi ponsel: tugas hari ini, mulai perjalanan, konfirmasi jemput (pindai QR label, foto paket), bukti serah terima (tanda tangan, foto bergeotag, COD), gagal antar, setoran COD |
 
 Masuk lewat `/masuk` (satu klik, tanpa kata sandi). Bahasa Indonesia dan Inggris (`/id/…`, `/en/…`), tema terang dan gelap.
 
@@ -68,5 +68,6 @@ axe-core (WCAG 2.1 A/AA + best practice) dijalankan di halaman publik, operator,
 ## Catatan
 
 - Pindai QR label memakai `BarcodeDetector` bawaan peramban (Chrome/Edge/Android); di peramban lain tombolnya menjelaskan hal itu dan resi tetap bisa diketik. Foto jemput dan foto bukti dikecilkan ke JPEG ≤640 px dan disimpan di `localStorage`.
+- Foto bukti serah terima membawa geotag: koordinat GPS perangkat (izin lokasi diminta saat foto dipilih) beserta akurasinya. Tanpa GPS, koordinat berupa perkiraan di sekitar kota tujuan dan diberi label "simulasi". Ops melihat koordinat penuh dengan tautan ke peta; halaman lacak publik membulatkannya ke 3 desimal (~110 m).
 - Peta tidak memakai routing jalan; posisi kurir bergerak lurus menuju tujuan.
 - Nama, telepon, dan alamat fiktif. Ikon dari Lucide (ISC), peta © OpenStreetMap.

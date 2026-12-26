@@ -1,7 +1,7 @@
 import { Component, DestroyRef, computed, effect, inject, input, linkedSignal, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { HUB_BY_ID } from '../../core/data/hubs';
-import { Shipment } from '../../core/models/types';
+import { HubId, Shipment } from '../../core/models/types';
 import { HOUR, WIB } from '../../core/domain/ops';
 import { canCancel } from '../../core/domain/status';
 import { volumetricKg } from '../../core/domain/tariff';
@@ -11,6 +11,7 @@ import { PageTitle } from '../../core/services/seo';
 import { ToastService } from '../../core/services/toast.service';
 import { WorldStore } from '../../core/services/world.store';
 import { EmptyState } from '../../shared/components/empty-state';
+import { GeoPhoto } from '../../shared/components/geo-photo';
 import { Icon } from '../../shared/components/icon';
 import { LajuMap, MapLine, MapMarker } from '../../shared/components/laju-map';
 import { Modal } from '../../shared/components/modal';
@@ -29,7 +30,7 @@ const fromLocalInput = (v: string) => Date.parse(v + ':00+07:00');
 
 @Component({
   selector: 'app-order-detail',
-  imports: [RouterLink, Icon, EmptyState, StatusChip, Timeline, LajuMap, Modal, SignatureView, ShipmentLabel, OrderCouriers],
+  imports: [RouterLink, Icon, GeoPhoto, EmptyState, StatusChip, Timeline, LajuMap, Modal, SignatureView, ShipmentLabel, OrderCouriers],
   template: `
     <div class="no-print mx-auto max-w-7xl space-y-5">
       @if (s(); as s) {
@@ -110,7 +111,7 @@ const fromLocalInput = (v: string) => Date.parse(v + ':00+07:00');
                   </dl>
                   <div class="space-y-3">
                     <app-signature [path]="pod.signature" [label]="i18n.x('Tanda tangan ' + pod.recipient, 'Signature of ' + pod.recipient)" />
-                    @if (pod.photo) { <img [src]="pod.photo" [alt]="i18n.x('Foto bukti serah terima paket ' + s.id, 'Proof of delivery photo for parcel ' + s.id)" class="max-h-56 w-full rounded-xl border border-line object-cover" /> }
+                    @if (pod.photo) { <app-geo-photo [full]="true" [src]="pod.photo" [geo]="pod.geo" [at]="pod.at" [target]="s.receiver" [place]="s.receiver.address + ', ' + hubPlace(s.receiver.hub)" [courier]="courierName(s)" [alt]="i18n.x('Foto bukti serah terima paket ' + s.id, 'Proof of delivery photo for parcel ' + s.id)" /> }
                   </div>
                 </div>
               </section>
@@ -331,5 +332,14 @@ export default class OrderDetail {
       window.print();
       this.printing.set(false);
     }, 80);
+  }
+
+  protected hubPlace(id: HubId): string {
+    const h = HUB_BY_ID[id];
+    return `${h.city}, ${h.province}`;
+  }
+
+  protected courierName(s: Shipment): string {
+    return this.store.courier(s.deliveryCourierId ?? '')?.name ?? '';
   }
 }

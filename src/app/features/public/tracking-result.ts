@@ -6,6 +6,7 @@ import { I18nService } from '../../core/services/i18n.service';
 import { Labels } from '../../core/services/labels';
 import { ToastService } from '../../core/services/toast.service';
 import { WorldStore } from '../../core/services/world.store';
+import { GeoPhoto } from '../../shared/components/geo-photo';
 import { Icon } from '../../shared/components/icon';
 import { LajuMap, MapLine, MapMarker } from '../../shared/components/laju-map';
 import { QrCode } from '../../shared/components/qr-code';
@@ -15,7 +16,7 @@ import { Timeline } from '../../shared/components/timeline';
 
 @Component({
   selector: 'app-tracking-result',
-  imports: [Icon, LajuMap, QrCode, SignatureView, StatusChip, Timeline],
+  imports: [Icon, GeoPhoto, LajuMap, QrCode, SignatureView, StatusChip, Timeline],
   template: `
     <section class="page pb-6" [attr.aria-labelledby]="'res-' + s().id">
       <div class="card card-pad max-w-6xl">
@@ -89,7 +90,7 @@ import { Timeline } from '../../shared/components/timeline';
           </dl>
           <p class="label mt-4">{{ i18n.x('Tanda tangan', 'Signature') }}</p>
           <app-signature [path]="pod.signature" [label]="i18n.x('Tanda tangan penerima', 'Recipient signature')" />
-          @if (pod.photo) { <img [src]="pod.photo" [alt]="i18n.x('Foto paket di lokasi tujuan', 'Photo of the parcel at the destination')" class="mt-4 max-h-64 w-full rounded-xl border border-line object-cover" /> }
+          @if (pod.photo) { <app-geo-photo class="mt-4" [src]="pod.photo" [geo]="pod.geo" [decimals]="3" [at]="pod.at" [target]="s().receiver" [place]="hubPlace()" [alt]="i18n.x('Foto paket di lokasi tujuan', 'Photo of the parcel at the destination')" /> }
         </section>
       }
 
@@ -113,6 +114,11 @@ export class TrackingResult {
   private readonly toast = inject(ToastService);
   readonly shipment = input.required<Shipment>();
   protected readonly s = this.shipment;
+
+  protected hubPlace(): string {
+    const h = HUB_BY_ID[this.s().receiver.hub];
+    return `${h.city}, ${h.province}`;
+  }
 
   protected readonly step = computed(() => milestoneIndex(this.s().status));
   protected readonly milestones = computed(() => {
