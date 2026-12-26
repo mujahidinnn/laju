@@ -15,7 +15,7 @@ module.exports = {
         accent: { DEFAULT: v('accent'), soft: v('accent-soft'), on: v('on-accent'), ink: v('accent-ink') },
         side: v('side'),
         hero: v('hero'),
-        svc: { sameday: v('svc-sameday'), 'sameday-soft': v('svc-sameday-soft'), express: v('svc-express'), 'express-soft': v('svc-express-soft'), regular: v('svc-regular'), 'regular-soft': v('svc-regular-soft'), cargo: v('svc-cargo'), 'cargo-soft': v('svc-cargo-soft') },
+        svc: { sameday: v('svc-sameday'), 'sameday-on': v('svc-sameday-on'), 'sameday-soft': v('svc-sameday-soft'), express: v('svc-express'), 'express-on': v('svc-express-on'), 'express-soft': v('svc-express-soft'), regular: v('svc-regular'), 'regular-on': v('svc-regular-on'), 'regular-soft': v('svc-regular-soft'), cargo: v('svc-cargo'), 'cargo-on': v('svc-cargo-on'), 'cargo-soft': v('svc-cargo-soft') },
         ok: { DEFAULT: v('ok'), soft: v('ok-soft') },
         warn: { DEFAULT: v('warn'), soft: v('warn-soft') },
         bad: { DEFAULT: v('bad'), soft: v('bad-soft') },

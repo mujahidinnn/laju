@@ -72,4 +72,4 @@ axe-core (WCAG 2.1 A/AA + best practice) dijalankan di halaman publik, operator,
 - Peta tidak memakai routing jalan; posisi kurir bergerak lurus menuju tujuan.
 - Nama, telepon, dan alamat fiktif. Ikon dari Lucide (ISC), peta © OpenStreetMap.
 
-- Foto beranda dan header halaman publik berasal dari Unsplash (lisensi Unsplash) dan disimpan lokal sebagai WebP 480/960/1600 px di `public/photos/`. Dibuat ulang dengan `python3 scripts/fetch-photos.py` (butuh Pillow); daftar ID foto ada di skrip itu. Foto hanya ilustrasi suasana, bukan dokumentasi layanan nyata.
+- Foto beranda dan header halaman publik berasal dari Unsplash (lisensi Unsplash) dan disimpan lokal sebagai WebP 480/960/1600 px di `public/photos/`. Dibuat ulang dengan `python3 scripts/fetch-photos.py` (butuh Pillow); daftar ID foto ada di skrip itu. Foto hanya ilustrasi suasana, bukan dokumentasi layanan nyata. Tiga foto (`plane-apron`, `cranes-red`, `forklift-woman`) berasal dari rawpixel (CC0) lewat Openverse.

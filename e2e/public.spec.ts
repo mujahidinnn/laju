@@ -15,7 +15,7 @@ const pick = async (page: Page, status: string) => (await world(page)).shipments
 const theme = (page: Page, t: 'light' | 'dark') => page.addInitScript((v) => localStorage.setItem('laju.theme', JSON.stringify(v)), t);
 
 async function scan(page: Page) {
-  await page.waitForTimeout(1200);
+  await page.waitForTimeout(2200);
   const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice']).analyze();
   expect(r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`)).toEqual([]);
 }

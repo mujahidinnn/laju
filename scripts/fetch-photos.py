@@ -15,6 +15,12 @@ IDS = {
     'van-parcels': '1580674285054-bed31e145f59',
     'truck-mountain': '1519003722824-194d4455a60c',
 }
+# CC0 / public-domain photos from rawpixel (previews are 1024-1300 px wide, so only 480 and 960 are made)
+URLS = {
+    'plane-apron': 'https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL2ZyYWlycG9ydF9wcmlvcl90b19haXJjcmFmdC1pbWFnZS1reWJjOXlpZi5qcGc.jpg',
+    'cranes-red': 'https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHgxMDM4NDMwLWltYWdlLWt3dndnYnhmLmpwZw.jpg',
+    'forklift-woman': 'https://images.rawpixel.com/image_1300/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L2ZsNTAyNTM4MjE0MTItcHVibGljLWltYWdlLWtvd3NqYWdsLmpwZw.jpg',
+}
 out = ROOT / 'public' / 'photos'
 out.mkdir(exist_ok=True)
 for name, i in IDS.items():
@@ -29,4 +35,17 @@ for name, i in IDS.items():
     for w in WIDTHS:
         r = im if im.width <= w else im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
         r.save(out / f'{name}-{w}.webp', 'WEBP', quality=70 if w < 1600 else 60, method=6)
+    print('ok', name, im.size)
+
+for name, url in URLS.items():
+    if all((out / f'{name}-{w}.webp').exists() for w in (480, 960)):
+        continue
+    try:
+        im = Image.open(io.BytesIO(urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'curl/8'}), timeout=40).read())).convert('RGB')
+    except Exception as e:
+        print('FAILED', name, e)
+        continue
+    for w in (480, 960):
+        r = im if im.width <= w else im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+        r.save(out / f'{name}-{w}.webp', 'WEBP', quality=72, method=6)
     print('ok', name, im.size)
