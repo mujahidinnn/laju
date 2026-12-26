@@ -43,7 +43,7 @@ const SERVICE_ICON: Record<ServiceId, IconName> = { 'same-day': 'zap', express: 
             <h3 class="flex items-center gap-2 text-2xl"><app-icon [name]="s.icon" [size]="20" />{{ labels.service(s.id) }}</h3>
             <p class="mt-2 text-sm text-muted">{{ labels.serviceTagline(s.id) }}</p>
             <dl class="mt-4 space-y-1.5 text-sm">
-              <div class="flex justify-between gap-2"><dt class="text-muted">{{ i18n.x('Mulai dari', 'From') }}</dt><dd class="font-extrabold tabular-nums">{{ i18n.idr(s.from) }}</dd></div>
+              <div class="flex justify-between gap-2"><dt class="text-muted">{{ i18n.x('Mulai dari', 'From') }}</dt><dd class="font-bold tabular-nums">{{ i18n.idr(s.from) }}</dd></div>
               <div class="flex justify-between gap-2"><dt class="text-muted">{{ i18n.x('Estimasi', 'Estimate') }}</dt><dd class="font-bold">{{ s.eta }}</dd></div>
               <div class="flex justify-between gap-2"><dt class="text-muted">{{ i18n.x('Berat', 'Weight') }}</dt><dd class="font-bold">{{ s.min }}–{{ i18n.kg(s.max) }}</dd></div>
             </dl>
@@ -89,18 +89,18 @@ const SERVICE_ICON: Record<ServiceId, IconName> = { 'same-day': 'zap', express: 
       </div>
     </section>
 
-    <section class="border-y border-ink bg-accent py-14 text-accent-on" aria-labelledby="demo-title">
+    <section class="border-y border-ink bg-ink py-14 text-canvas" aria-labelledby="demo-title">
       <div class="page">
         <h2 id="demo-title" class="text-4xl">{{ i18n.x('Coba demonya', 'Try the demo') }}</h2>
-        <p class="mt-2 max-w-2xl">{{ i18n.x('Tanpa kata sandi. Tindakan di satu peran langsung terlihat di peran lain, termasuk di halaman lacak ini.', 'No password. What you do in one role shows up in the others, including on these tracking pages.') }}</p>
+        <p class="mt-2 max-w-2xl text-canvas/75">{{ i18n.x('Tanpa kata sandi. Tindakan di satu peran langsung terlihat di peran lain, termasuk di halaman lacak ini.', 'No password. What you do in one role shows up in the others, including on these tracking pages.') }}</p>
         <div class="mt-6 grid gap-4 md:grid-cols-2">
-          <a routerLink="/masuk" [queryParams]="{ untuk: 'ops' }" class="card card-pad group flex items-start gap-4 border-ink hover:bg-sunken">
-            <span class="mt-1 text-ink"><app-icon name="layout-dashboard" [size]="22" /></span>
-            <span><span class="block text-lg font-extrabold">{{ i18n.x('Konsol operator', 'Operator console') }}</span><span class="mt-1 block text-sm text-muted">{{ i18n.x('Buat pesanan, dispatch dengan drag-drop, peta langsung, COD, laporan.', 'Create orders, drag-and-drop dispatch, live map, COD, reports.') }}</span><span class="mt-2 inline-flex items-center gap-1 text-sm font-bold underline">{{ i18n.x('Masuk sebagai operator', 'Enter as operator') }}<app-icon name="arrow-right" [size]="15" /></span></span>
+          <a routerLink="/masuk" [queryParams]="{ untuk: 'ops' }" class="group flex items-start gap-4 border border-canvas/30 p-5 text-canvas hover:border-accent hover:bg-canvas/5">
+            <span class="mt-1 text-accent"><app-icon name="layout-dashboard" [size]="22" /></span>
+            <span><span class="block text-lg font-bold">{{ i18n.x('Konsol operator', 'Operator console') }}</span><span class="mt-1 block text-sm text-canvas/70">{{ i18n.x('Buat pesanan, dispatch dengan drag-drop, peta langsung, COD, laporan.', 'Create orders, drag-and-drop dispatch, live map, COD, reports.') }}</span><span class="mt-2 inline-flex items-center gap-1 text-sm font-bold text-accent">{{ i18n.x('Masuk sebagai operator', 'Enter as operator') }}<app-icon name="arrow-right" [size]="15" /></span></span>
           </a>
-          <a routerLink="/masuk" [queryParams]="{ untuk: 'courier' }" class="card card-pad group flex items-start gap-4 border-ink hover:bg-sunken">
-            <span class="mt-1 text-ink"><app-icon name="smartphone" [size]="22" /></span>
-            <span><span class="block text-lg font-extrabold">{{ i18n.x('Aplikasi kurir', 'Courier app') }}</span><span class="mt-1 block text-sm text-muted">{{ i18n.x('Ambil tugas, mulai perjalanan, tanda tangan penerima, foto bukti.', 'Take tasks, start trips, capture a signature and photo proof.') }}</span><span class="mt-2 inline-flex items-center gap-1 text-sm font-bold underline">{{ i18n.x('Masuk sebagai kurir', 'Enter as courier') }}<app-icon name="arrow-right" [size]="15" /></span></span>
+          <a routerLink="/masuk" [queryParams]="{ untuk: 'courier' }" class="group flex items-start gap-4 border border-canvas/30 p-5 text-canvas hover:border-accent hover:bg-canvas/5">
+            <span class="mt-1 text-accent"><app-icon name="smartphone" [size]="22" /></span>
+            <span><span class="block text-lg font-bold">{{ i18n.x('Aplikasi kurir', 'Courier app') }}</span><span class="mt-1 block text-sm text-canvas/70">{{ i18n.x('Ambil tugas, mulai perjalanan, tanda tangan penerima, foto bukti.', 'Take tasks, start trips, capture a signature and photo proof.') }}</span><span class="mt-2 inline-flex items-center gap-1 text-sm font-bold text-accent">{{ i18n.x('Masuk sebagai kurir', 'Enter as courier') }}<app-icon name="arrow-right" [size]="15" /></span></span>
           </a>
         </div>
       </div>

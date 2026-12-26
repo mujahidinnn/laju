@@ -28,7 +28,7 @@ const ICON: Record<ShipmentStatus, IconName> = {
       @for (e of events(); track $index; let first = $first; let last = $last) {
         <li class="relative flex gap-3 pb-5 last:pb-0">
           @if (!last) { <span class="absolute start-[17px] top-9 -bottom-0 w-px bg-line" aria-hidden="true"></span> }
-          <span class="z-[1] grid h-9 w-9 shrink-0 place-items-center rounded-full border" [class]="first ? dot(e.status) : 'border-line bg-surface text-muted'"><app-icon [name]="icon(e.status)" [size]="16" /></span>
+          <span class="z-[1] grid h-9 w-9 shrink-0 place-items-center rounded border" [class]="first ? dot(e.status) : 'border-line bg-surface text-muted'"><app-icon [name]="icon(e.status)" [size]="16" /></span>
           <div class="min-w-0 pt-0.5">
             <p class="text-sm" [class.font-bold]="first">{{ labels.event(e, shipment(), audience()) }}</p>
             @if (e.note) { <p class="mt-0.5 text-sm text-muted">“{{ e.note }}”</p> }

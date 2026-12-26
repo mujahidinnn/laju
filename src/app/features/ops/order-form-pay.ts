@@ -32,8 +32,8 @@ export type PayGroup = FormGroup<{
               <input type="radio" formControlName="service" [value]="o.service" [attr.disabled]="o.reason ? '' : null" class="mt-1" [attr.aria-describedby]="'svc-' + o.service" />
               <span class="min-w-0 flex-1">
                 <span class="flex items-baseline justify-between gap-2">
-                  <span class="font-extrabold">{{ labels.service(o.service) }}</span>
-                  @if (o.fee) { <span class="font-extrabold tabular-nums">{{ i18n.idr(o.fee.total) }}</span> }
+                  <span class="font-bold">{{ labels.service(o.service) }}</span>
+                  @if (o.fee) { <span class="font-bold tabular-nums">{{ i18n.idr(o.fee.total) }}</span> }
                 </span>
                 <span class="mt-0.5 block text-xs text-muted">{{ labels.serviceTagline(o.service) }}</span>
                 <span class="mt-2 block text-sm" [id]="'svc-' + o.service">

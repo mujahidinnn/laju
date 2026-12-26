@@ -8,7 +8,7 @@ import { Icon } from './icon';
   host: { class: 'inline-flex overflow-hidden rounded-xl border border-line', role: 'group', '[attr.aria-label]': 'i18n.x("Bahasa", "Language")' },
   template: `
     @for (l of langs; track l.code) {
-      <button type="button" class="min-h-9 px-2.5 text-xs font-extrabold" [class]="i18n.lang() === l.code ? 'bg-brand text-brand-on' : 'bg-surface text-ink hover:bg-sunken'" [attr.aria-pressed]="i18n.lang() === l.code" [attr.lang]="l.code" [attr.aria-label]="l.label + ' · ' + l.native" (click)="i18n.setLang(l.code)">{{ l.label }}</button>
+      <button type="button" class="min-h-9 px-2.5 text-xs font-bold" [class]="i18n.lang() === l.code ? 'bg-brand text-brand-on' : 'bg-surface text-ink hover:bg-sunken'" [attr.aria-pressed]="i18n.lang() === l.code" [attr.lang]="l.code" [attr.aria-label]="l.label + ' · ' + l.native" (click)="i18n.setLang(l.code)">{{ l.label }}</button>
     }
   `,
 })

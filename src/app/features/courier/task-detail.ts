@@ -64,14 +64,14 @@ type Outcome = 'pickup' | 'delivered' | 'failed';
       <ol class="my-4 grid grid-cols-3 gap-2" [attr.aria-label]="i18n.x('Langkah tugas', 'Task steps')">
         @for (st of steps(); track st.n) {
           <li class="rounded-xl border px-2 py-2 text-center text-xs font-bold" [class]="st.n < step() ? 'border-ok/40 bg-ok-soft text-ok' : st.n === step() ? 'border-brand bg-brand-soft text-brand' : 'border-line text-muted'" [attr.aria-current]="st.n === step() ? 'step' : null">
-            <span class="block text-base font-extrabold">{{ st.n < step() ? '✓' : st.n }}</span>{{ st.label }}
+            <span class="block text-base font-bold">{{ st.n < step() ? '✓' : st.n }}</span>{{ st.label }}
           </li>
         }
       </ol>
 
       <section class="card card-pad" [attr.aria-label]="t.kind === 'pickup' ? i18n.x('Pengirim', 'Sender') : i18n.x('Penerima', 'Recipient')">
         <p class="text-xs font-bold text-muted">{{ t.kind === 'pickup' ? i18n.x('Pengirim', 'Sender') : i18n.x('Penerima', 'Recipient') }}</p>
-        <p class="text-lg font-extrabold">{{ place().name }}</p>
+        <p class="text-lg font-bold">{{ place().name }}</p>
         <p class="text-sm text-muted">{{ place().address }}</p>
         <p class="mt-2 text-sm font-semibold">{{ place().phone }}</p>
         <div class="mt-3 grid grid-cols-2 gap-2">
@@ -99,12 +99,12 @@ type Outcome = 'pickup' | 'delivered' | 'failed';
       @if (stage() !== 'arrived') {
         <section class="card card-pad mt-3" aria-live="polite" [attr.aria-label]="i18n.x('Perjalanan', 'Trip')">
           @if (stage() === 'enroute') {
-            <p class="font-extrabold">{{ i18n.x('Dalam perjalanan', 'On the way') }}</p>
-            <p class="mt-1 text-2xl font-extrabold tabular-nums">{{ i18n.km(km()) }}</p>
+            <p class="font-bold">{{ i18n.x('Dalam perjalanan', 'On the way') }}</p>
+            <p class="mt-1 text-2xl font-bold tabular-nums">{{ i18n.km(km()) }}</p>
             <p class="text-sm text-muted">{{ i18n.x('tersisa · ETA ', 'remaining · ETA ') }}{{ i18n.duration(eta()) }}</p>
             <div class="mt-3 h-2 overflow-hidden rounded-full bg-sunken" role="progressbar" [attr.aria-valuenow]="progress()" aria-valuemin="0" aria-valuemax="100" [attr.aria-label]="i18n.x('Kemajuan perjalanan', 'Trip progress')"><div class="h-full rounded-full bg-brand transition-[width]" [style.width.%]="progress()"></div></div>
           } @else {
-            <p class="font-extrabold">{{ i18n.x('Jarak dari posisimu', 'Distance from you') }}</p>
+            <p class="font-bold">{{ i18n.x('Jarak dari posisimu', 'Distance from you') }}</p>
             <p class="mt-1 text-sm text-muted">{{ i18n.km(km()) }} · ETA {{ i18n.duration(eta()) }}</p>
             @if (c.targetId && c.targetId !== t.shipment.id) { <p class="mt-2 text-xs text-muted">{{ i18n.x('Kamu sedang menuju tugas lain; memulai di sini akan mengalihkan perjalananmu.', 'You are heading to another task; starting here will switch your trip.') }}</p> }
           }

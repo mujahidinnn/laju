@@ -126,7 +126,7 @@ const KINDS: VehicleKind[] = ['motor', 'van'];
           <ol class="mt-2 space-y-1.5">
             @for (t of d.tasks; track t.shipment.id; let i = $index) {
               <li class="flex items-center gap-2.5 rounded-lg border border-line px-3 py-2 text-sm">
-                <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand-soft text-xs font-extrabold text-brand">{{ i + 1 }}</span>
+                <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand-soft text-xs font-bold text-brand">{{ i + 1 }}</span>
                 <span [class]="t.kind === 'pickup' ? 'chip-info' : 'chip-warn'">{{ t.kind === 'pickup' ? i18n.x('Jemput', 'Pickup') : i18n.x('Antar', 'Deliver') }}</span>
                 <a [routerLink]="['/ops/pesanan', t.shipment.id]" class="mono flex-1 font-bold text-brand hover:underline">{{ t.shipment.id }}</a>
                 <span class="text-xs text-muted">{{ i18n.km(t.km) }}</span>
@@ -139,9 +139,9 @@ const KINDS: VehicleKind[] = ['motor', 'van'];
 
         <app-map class="mt-4 h-64" [markers]="d.markers" [lines]="d.lines" [fitKey]="d.c.id" [label]="i18n.x('Peta rute kurir', 'Courier route map')" />
         <dl class="mt-3 grid grid-cols-3 gap-2 text-center text-xs">
-          <div class="rounded-xl bg-sunken p-2"><dt class="text-muted">{{ i18n.x('Hari ini', 'Today') }}</dt><dd class="text-base font-extrabold">{{ d.today }}</dd></div>
-          <div class="rounded-xl bg-sunken p-2"><dt class="text-muted">Rating</dt><dd class="text-base font-extrabold">{{ d.c.rating.toFixed(1) }}</dd></div>
-          <div class="rounded-xl bg-sunken p-2"><dt class="text-muted">COD</dt><dd class="text-base font-extrabold">{{ i18n.idrShort(d.c.codOnHand) }}</dd></div>
+          <div class="rounded-xl bg-sunken p-2"><dt class="text-muted">{{ i18n.x('Hari ini', 'Today') }}</dt><dd class="text-base font-bold">{{ d.today }}</dd></div>
+          <div class="rounded-xl bg-sunken p-2"><dt class="text-muted">Rating</dt><dd class="text-base font-bold">{{ d.c.rating.toFixed(1) }}</dd></div>
+          <div class="rounded-xl bg-sunken p-2"><dt class="text-muted">COD</dt><dd class="text-base font-bold">{{ i18n.idrShort(d.c.codOnHand) }}</dd></div>
         </dl>
       }
     </app-modal>

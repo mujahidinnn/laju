@@ -32,7 +32,7 @@ const KEY = 'laju.world.v1';
         <p class="label mt-4" id="speed-l">{{ i18n.x('Kecepatan (menit simulasi per detik)', 'Speed (sim minutes per second)') }}</p>
         <div class="flex flex-wrap gap-2" role="group" aria-labelledby="speed-l">
           @for (s of speeds; track s) {
-            <button type="button" class="min-h-10 min-w-12 rounded-xl border px-3 text-sm font-extrabold" [class]="speed() === s ? 'border-brand bg-brand text-brand-on' : 'border-line bg-surface hover:bg-sunken'" [attr.aria-pressed]="speed() === s" (click)="store.setSettings({ speed: s })">{{ s ? s + '×' : i18n.x('Jeda', 'Pause') }}</button>
+            <button type="button" class="min-h-10 min-w-12 rounded-xl border px-3 text-sm font-bold" [class]="speed() === s ? 'border-brand bg-brand text-brand-on' : 'border-line bg-surface hover:bg-sunken'" [attr.aria-pressed]="speed() === s" (click)="store.setSettings({ speed: s })">{{ s ? s + '×' : i18n.x('Jeda', 'Pause') }}</button>
           }
         </div>
         <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2">

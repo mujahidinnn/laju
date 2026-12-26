@@ -28,7 +28,7 @@ import { PausedNote } from './paused-note';
         <div class="flex items-center justify-between gap-3">
           <div class="min-w-0">
             <p class="text-xs font-bold text-muted">{{ i18n.x('Status', 'Status') }}</p>
-            <p class="flex items-center gap-2 font-extrabold" aria-live="polite">
+            <p class="flex items-center gap-2 font-bold" aria-live="polite">
               <span class="h-2.5 w-2.5 rounded-full" [class]="c.status === 'offline' ? 'bg-muted' : 'bg-ok'"></span>{{ labels.courierStatus(c.status) }}
             </p>
           </div>
@@ -48,7 +48,7 @@ import { PausedNote } from './paused-note';
         <dl class="mt-4 grid grid-cols-4 gap-2 text-center">
           @for (k of counters(); track k.label) {
             <div class="flex flex-col rounded-xl bg-sunken px-1 py-2">
-              <dd class="order-2 text-xl font-extrabold tabular-nums">{{ k.value }}</dd>
+              <dd class="order-2 text-xl font-bold tabular-nums">{{ k.value }}</dd>
               <dt class="order-1 text-[11px] font-bold leading-tight text-muted">{{ k.label }}</dt>
             </div>
           }
@@ -87,7 +87,7 @@ import { PausedNote } from './paused-note';
               <span [class]="a.kind === 'pickup' ? 'chip-info' : 'chip-warn'">{{ a.kind === 'pickup' ? i18n.x('Jemput', 'Pickup') : i18n.x('Antar', 'Delivery') }}</span>
               <span class="chip-brand">{{ c.status === 'service' ? i18n.x('Di lokasi', 'At location') : i18n.x('Dalam perjalanan', 'On the way') }}</span>
             </div>
-            <p class="mt-2 font-extrabold">{{ a.name }}</p>
+            <p class="mt-2 font-bold">{{ a.name }}</p>
             <p class="text-sm text-muted">{{ a.address }}</p>
             @if (c.status === 'enroute') {
               <p class="mt-2 text-sm font-semibold" aria-live="polite">{{ i18n.x('Menuju lokasi · sisa ', 'Heading there · ') }}{{ i18n.km(remainingKm()) }}{{ i18n.x('', ' left') }} · ETA {{ i18n.duration(eta(remainingKm())) }}</p>
@@ -116,13 +116,13 @@ import { PausedNote } from './paused-note';
               <li>
                 <a [routerLink]="['/kurir/tugas', r.shipment.id]" class="card card-pad block min-h-11 transition hover:bg-sunken" [class.opacity-70]="r.active">
                   <div class="flex flex-wrap items-center gap-2">
-                    <span class="grid h-6 w-6 place-items-center rounded-full bg-brand text-xs font-extrabold text-brand-on" aria-hidden="true">{{ r.n }}</span>
+                    <span class="grid h-6 w-6 place-items-center rounded-full bg-brand text-xs font-bold text-brand-on" aria-hidden="true">{{ r.n }}</span>
                     <span [class]="r.kind === 'pickup' ? 'chip-info' : 'chip-warn'">{{ r.kind === 'pickup' ? i18n.x('Jemput', 'Pickup') : i18n.x('Antar', 'Delivery') }}</span>
                     @if (r.shipment.codIdr > 0) { <span class="chip-ok"><app-icon name="banknote" [size]="12" />COD {{ i18n.idr(r.shipment.codIdr) }}</span> }
                     @if (r.sla; as s) { <span [class]="'chip-' + s.tone">{{ s.text }}</span> }
                   </div>
                   <p class="mono mt-2 text-xs text-muted">{{ r.shipment.id }}</p>
-                  <p class="font-extrabold">{{ r.name }}</p>
+                  <p class="font-bold">{{ r.name }}</p>
                   <p class="line-clamp-2 text-sm text-muted">{{ r.address }}</p>
                   <p class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-muted">
                     <span class="inline-flex items-center gap-1"><app-icon name="route" [size]="14" />{{ i18n.km(r.km) }}</span>

@@ -25,13 +25,13 @@ interface NavItem {
       <aside class="no-print hidden border-e border-line bg-surface lg:block">
         <div class="sticky top-0 flex h-screen flex-col">
           <a routerLink="/ops/dashboard" class="flex h-16 items-center gap-2 border-b border-line px-5">
-            <app-logo [size]="30" /><span class="text-lg font-extrabold">Laju</span><span class="chip-brand ms-1">Ops</span>
+            <app-logo [size]="30" /><span class="text-lg font-bold">Laju</span><span class="chip-brand ms-1">Ops</span>
           </a>
           <nav class="flex-1 space-y-0.5 overflow-y-auto p-3" [attr.aria-label]="i18n.x('Navigasi operator', 'Operator navigation')">
             @for (n of items(); track n.to) {
               <a [routerLink]="n.to" routerLinkActive="!bg-accent !text-accent-on" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-bold text-muted hover:bg-sunken hover:text-ink">
                 <app-icon [name]="n.icon" [size]="18" /><span class="flex-1">{{ n.label }}</span>
-                @if (n.badge) { <span class="rounded-sm bg-ink px-1.5 py-0.5 text-[11px] font-extrabold text-canvas">{{ n.badge }}</span> }
+                @if (n.badge) { <span class="rounded-sm bg-ink px-1.5 py-0.5 text-[11px] font-bold text-canvas">{{ n.badge }}</span> }
               </a>
             }
           </nav>
@@ -54,7 +54,7 @@ interface NavItem {
           <nav class="flex gap-1 overflow-x-auto px-3 pb-2 lg:hidden" [attr.aria-label]="i18n.x('Navigasi operator (ponsel)', 'Operator navigation (mobile)')">
             @for (n of items(); track n.to) {
               <a [routerLink]="n.to" routerLinkActive="!bg-accent !text-accent-on" class="flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-bold text-muted">
-                <app-icon [name]="n.icon" [size]="15" />{{ n.label }}@if (n.badge) { <span class="rounded-sm bg-ink px-1.5 text-[11px] font-extrabold text-canvas">{{ n.badge }}</span> }
+                <app-icon [name]="n.icon" [size]="15" />{{ n.label }}@if (n.badge) { <span class="rounded-sm bg-ink px-1.5 text-[11px] font-bold text-canvas">{{ n.badge }}</span> }
               </a>
             }
           </nav>

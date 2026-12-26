@@ -14,7 +14,7 @@ import { LangSwitch, ThemeToggle } from '../../shared/components/prefs';
     <header class="sticky top-0 z-40 border-b border-line bg-surface no-print">
       <div class="page flex min-h-16 items-center gap-3">
         <a routerLink="/" class="flex items-center gap-2" [attr.aria-label]="'Laju, ' + i18n.x('beranda', 'home')">
-          <app-logo [size]="32" /><span class="text-2xl font-extrabold" style="font-stretch:78%">Laju</span>
+          <app-logo [size]="32" /><span class="text-2xl font-bold" style="font-stretch:78%">Laju</span>
         </a>
         <nav class="ms-4 hidden items-center gap-1 md:flex" [attr.aria-label]="i18n.x('Utama', 'Main')">
           @for (l of links(); track l.to) {
@@ -42,7 +42,7 @@ import { LangSwitch, ThemeToggle } from '../../shared/components/prefs';
     <footer class="mt-16 border-t border-line bg-surface no-print">
       <div class="page grid gap-8 py-10 sm:grid-cols-3">
         <div>
-          <p class="flex items-center gap-2 text-lg font-extrabold"><app-logo [size]="26" />Laju</p>
+          <p class="flex items-center gap-2 text-lg font-bold"><app-logo [size]="26" />Laju</p>
           <p class="mt-3 max-w-xs text-sm text-muted">{{ i18n.x('Platform logistik pengiriman paket antarkota. Ini prototipe untuk portofolio: semua pesanan, kurir, dan paket adalah data fiktif.', 'Intercity parcel logistics platform. A portfolio prototype: every order, courier and parcel is fictional.') }}</p>
         </div>
         <nav [attr.aria-label]="i18n.x('Tautan', 'Links')">

@@ -29,11 +29,11 @@ import { DoneKind, todayDone } from './courier-utils';
 
       <section class="card card-pad mt-4" aria-labelledby="cod-h">
         <h2 id="cod-h" class="text-base">{{ i18n.x('COD di tanganmu', 'COD on hand') }}</h2>
-        <p class="mt-1 text-3xl font-extrabold tabular-nums" aria-live="polite">{{ i18n.idr(c.codOnHand) }}</p>
+        <p class="mt-1 text-3xl font-bold tabular-nums" aria-live="polite">{{ i18n.idr(c.codOnHand) }}</p>
         <p class="text-sm text-muted">{{ i18n.x('Uang tunai dari paket COD yang sudah kamu antar dan belum disetor.', 'Cash from COD parcels you delivered and have not deposited yet.') }}</p>
         <button type="button" class="btn-accent mt-3 w-full" [disabled]="c.codOnHand <= 0" (click)="confirmOpen.set(true)"><app-icon name="hand-coins" [size]="18" />{{ i18n.x('Setor COD', 'Deposit COD') }}</button>
         @if (receipt(); as r) {
-          <p class="mt-3 flex items-start gap-2 rounded-xl bg-ok-soft px-3 py-2 text-sm text-ok" role="status"><app-icon name="receipt" [size]="16" class="mt-0.5" /><span>{{ i18n.x('Setoran terakhir ', 'Last deposit ') }}<span class="mono font-extrabold">{{ r.id }}</span> · {{ i18n.idr(r.amount) }} · {{ i18n.plural(r.shipmentIds.length, 'paket', 'parcel', 'parcels') }} · {{ i18n.time(r.at) }}</span></p>
+          <p class="mt-3 flex items-start gap-2 rounded-xl bg-ok-soft px-3 py-2 text-sm text-ok" role="status"><app-icon name="receipt" [size]="16" class="mt-0.5" /><span>{{ i18n.x('Setoran terakhir ', 'Last deposit ') }}<span class="mono font-bold">{{ r.id }}</span> · {{ i18n.idr(r.amount) }} · {{ i18n.plural(r.shipmentIds.length, 'paket', 'parcel', 'parcels') }} · {{ i18n.time(r.at) }}</span></p>
         }
       </section>
 

@@ -58,7 +58,7 @@ import { Switch, courierTone, slaMinutes, vehicleIcon } from './ops-ui';
                   <span cdkDragHandle class="mt-0.5 shrink-0 cursor-grab touch-none text-muted" aria-hidden="true"><app-icon name="grip-vertical" [size]="18" /></span>
                   <div class="min-w-0 flex-1">
                     <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
-                      <a [routerLink]="['/ops/pesanan', it.s.id]" class="mono text-sm font-extrabold text-brand underline-offset-2 hover:underline">{{ it.s.id }}</a>
+                      <a [routerLink]="['/ops/pesanan', it.s.id]" class="mono text-sm font-bold text-brand underline-offset-2 hover:underline">{{ it.s.id }}</a>
                       <span class="chip-brand">{{ labels.service(it.s.service) }}</span>
                       @if (it.s.codIdr) { <span class="chip-warn"><app-icon name="banknote" [size]="12" />COD {{ i18n.idrShort(it.s.codIdr) }}</span> }
                     </div>
@@ -97,7 +97,7 @@ import { Switch, courierTone, slaMinutes, vehicleIcon } from './ops-ui';
                   <div class="flex items-center gap-2.5">
                     <app-avatar [name]="l.c.name" [hue]="l.c.hue" [size]="34" />
                     <div class="min-w-0 flex-1">
-                      <p class="truncate text-sm font-extrabold">{{ l.c.name }}</p>
+                      <p class="truncate text-sm font-bold">{{ l.c.name }}</p>
                       <p class="flex items-center gap-1 text-xs text-muted"><app-icon [name]="vIcon(l.kind)" [size]="12" />{{ l.kind ? labels.vehicleKind(l.kind) : '' }} {{ l.plate }}</p>
                     </div>
                     <span [class]="'chip-' + tone(l.c.status)">{{ labels.courierStatus(l.c.status) }}</span>

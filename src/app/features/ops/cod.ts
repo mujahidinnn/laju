@@ -39,10 +39,10 @@ import { StatCard } from '../../shared/components/stat-card';
               <div class="flex flex-wrap items-center gap-3">
                 <app-avatar [name]="r.c.name" [hue]="r.c.hue" [size]="40" />
                 <div class="min-w-0 flex-1">
-                  <p class="truncate font-extrabold">{{ r.c.name }}</p>
+                  <p class="truncate font-bold">{{ r.c.name }}</p>
                   <p class="text-xs text-muted">{{ labels.hub(r.c.hub) }} · {{ i18n.plural(r.items.length, 'paket COD', 'COD parcel', 'COD parcels') }}</p>
                 </div>
-                <p class="text-lg font-extrabold tabular-nums">{{ i18n.idr(r.amount) }}</p>
+                <p class="text-lg font-bold tabular-nums">{{ i18n.idr(r.amount) }}</p>
               </div>
               <details class="mt-3 rounded-xl bg-sunken px-3 py-2 text-sm">
                 <summary class="cursor-pointer font-bold">{{ i18n.x('Lihat paket', 'View parcels') }}<span class="sr-only"> {{ r.c.name }}</span></summary>
@@ -98,7 +98,7 @@ import { StatCard } from '../../shared/components/stat-card';
     <app-modal [open]="!!target()" [title]="i18n.x('Setor COD', 'Settle COD')" size="md" [closeLabel]="i18n.x('Tutup', 'Close')" (closed)="confirm.set(null)">
       @if (target(); as t) {
         <p class="text-sm">{{ i18n.x('Terima setoran tunai dari', 'Accept the cash deposit from') }} <strong>{{ t.c.name }}</strong>:</p>
-        <p class="mt-2 text-3xl font-extrabold tabular-nums">{{ i18n.idr(t.amount) }}</p>
+        <p class="mt-2 text-3xl font-bold tabular-nums">{{ i18n.idr(t.amount) }}</p>
         <ul class="mt-3 max-h-48 space-y-1 overflow-y-auto rounded-xl bg-sunken p-3 text-sm" [attr.aria-label]="i18n.x('Paket yang disetor', 'Parcels being settled')">
           @for (s of t.items; track s.id) { <li class="flex justify-between gap-2"><span class="mono font-bold">{{ s.id }}</span><span class="tabular-nums">{{ i18n.idr(s.codIdr) }}</span></li> }
         </ul>

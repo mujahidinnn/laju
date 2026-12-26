@@ -2,7 +2,7 @@ import { Component, computed, input } from '@angular/core';
 
 @Component({
   selector: 'app-avatar',
-  host: { class: 'inline-grid shrink-0 place-items-center rounded-full font-extrabold text-white', '[style.width.px]': 'size()', '[style.height.px]': 'size()', '[style.fontSize.px]': 'size() * 0.4', '[style.background]': 'bg()', 'aria-hidden': 'true' },
+  host: { class: 'inline-grid shrink-0 place-items-center rounded-full font-bold text-white', '[style.width.px]': 'size()', '[style.height.px]': 'size()', '[style.fontSize.px]': 'size() * 0.4', '[style.background]': 'bg()', 'aria-hidden': 'true' },
   template: `{{ initials() }}`,
 })
 export class Avatar {

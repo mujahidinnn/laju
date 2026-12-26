@@ -20,7 +20,7 @@ import { LangSwitch, ThemeToggle } from '../../shared/components/prefs';
           @if (me(); as c) {
             <app-avatar [name]="c.name" [hue]="c.hue" [size]="38" />
             <div class="min-w-0 flex-1 leading-tight">
-              <p class="truncate font-extrabold">{{ c.name }}</p>
+              <p class="truncate font-bold">{{ c.name }}</p>
               <p class="text-xs text-muted">{{ c.id }} · {{ labels.hub(c.hub) }}</p>
             </div>
           }
@@ -35,7 +35,7 @@ import { LangSwitch, ThemeToggle } from '../../shared/components/prefs';
             <li>
               <a [routerLink]="n.to" routerLinkActive="text-brand" #rla="routerLinkActive" [attr.aria-current]="rla.isActive ? 'page' : null" class="relative flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs font-bold text-muted">
                 <app-icon [name]="n.icon" [size]="22" />{{ n.label }}
-                @if (n.badge) { <span class="absolute end-[28%] top-1.5 rounded-sm bg-accent px-1.5 text-[10px] font-extrabold text-accent-on">{{ n.badge }}</span> }
+                @if (n.badge) { <span class="absolute end-[28%] top-1.5 rounded-sm bg-accent px-1.5 text-[10px] font-bold text-accent-on">{{ n.badge }}</span> }
               </a>
             </li>
           }

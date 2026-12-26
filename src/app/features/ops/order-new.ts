@@ -106,7 +106,7 @@ import { codAmount, declaredValue, numberRange, phoneId } from './order-validato
               @if (f.insurance) { <div class="flex justify-between"><dt class="text-muted">{{ i18n.x('Asuransi', 'Insurance') }}</dt><dd class="tabular-nums">{{ i18n.idr(f.insurance) }}</dd></div> }
               @if (f.codFee) { <div class="flex justify-between"><dt class="text-muted">{{ i18n.x('Biaya COD', 'COD fee') }}</dt><dd class="tabular-nums">{{ i18n.idr(f.codFee) }}</dd></div> }
               @if (f.discount) { <div class="flex justify-between text-ok"><dt>{{ i18n.x('Diskon', 'Discount') }}</dt><dd class="tabular-nums">−{{ i18n.idr(f.discount) }}</dd></div> }
-              <div class="flex justify-between border-t border-line pt-2 text-base font-extrabold"><dt>Total</dt><dd class="tabular-nums" data-testid="total">{{ i18n.idr(f.total) }}</dd></div>
+              <div class="flex justify-between border-t border-line pt-2 text-base font-bold"><dt>Total</dt><dd class="tabular-nums" data-testid="total">{{ i18n.idr(f.total) }}</dd></div>
             </dl>
           } @else {
             <p class="mt-4 rounded-xl bg-sunken p-3 text-sm text-muted">{{ i18n.x('Pilih layanan di langkah 4 untuk melihat rincian harga.', 'Choose a service in step 4 to see the price breakdown.') }}</p>

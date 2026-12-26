@@ -70,8 +70,8 @@ const AIR_KM = 600;
                 <th scope="row" class="sticky start-0 z-10 whitespace-nowrap bg-surface text-start" [class.bg-accent-soft]="active() === r.from.id || picked() === r.from.id"><button type="button" class="min-h-9 rounded font-bold" (click)="pick(r.from.id)">{{ r.from.city }}</button></th>
                 @for (c of r.cells; track c.to) {
                   <td [attr.aria-label]="c.aria" class="px-2 py-2 text-xs leading-snug">
-                    @if (c.zone === 0) { <span class="font-extrabold text-muted">Z0</span> }
-                    @else { <span class="font-extrabold">Z{{ c.zone }}</span> }
+                    @if (c.zone === 0) { <span class="font-bold text-muted">Z0</span> }
+                    @else { <span class="font-bold">Z{{ c.zone }}</span> }
                     <span class="block tabular-nums">R {{ c.regular }}</span>
                     <span class="flex items-center justify-center gap-0.5 tabular-nums">E {{ c.express }}@if (c.air) { <app-icon name="plane" [size]="11" class="text-accent-ink" /> }</span>
                   </td>

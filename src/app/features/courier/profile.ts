@@ -22,7 +22,7 @@ import { ThemeService } from '../../core/services/theme.service';
         <div class="flex items-center gap-3">
           <app-avatar [name]="c.name" [hue]="c.hue" [size]="56" />
           <div class="min-w-0">
-            <p class="truncate text-lg font-extrabold">{{ c.name }}</p>
+            <p class="truncate text-lg font-bold">{{ c.name }}</p>
             <p class="mono text-xs text-muted">{{ c.id }}</p>
             <p class="flex items-center gap-1 text-sm font-bold"><app-icon name="star" [size]="14" />{{ i18n.dec(c.rating) }} <span class="font-normal text-muted">{{ i18n.x('rating', 'rating') }}</span></p>
           </div>

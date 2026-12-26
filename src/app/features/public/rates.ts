@@ -86,9 +86,9 @@ const HUB_IDS = new Set<string>(HUBS.map((h) => h.id));
             <h2 id="w-title" class="text-lg">{{ i18n.x('Berat tertagih', 'Chargeable weight') }}</h2>
             @if (calc(); as c) {
               <div class="mt-3 grid gap-3 sm:grid-cols-3">
-                <div class="rounded-xl bg-sunken p-3"><p class="text-xs font-bold text-muted">{{ i18n.x('Aktual', 'Actual') }}</p><p class="text-xl font-extrabold">{{ i18n.kg(c.actual) }}</p></div>
-                <div class="rounded-xl bg-sunken p-3"><p class="text-xs font-bold text-muted">{{ i18n.x('Volumetrik', 'Volumetric') }}</p><p class="text-xl font-extrabold">{{ i18n.kg(c.vol) }}</p><p class="text-xs text-muted">{{ c.l }}×{{ c.w }}×{{ c.h }} ÷ 6.000</p></div>
-                <div class="rounded-xl bg-brand-soft p-3"><p class="text-xs font-bold text-brand">{{ i18n.x('Dipakai', 'Used') }}</p><p class="text-xl font-extrabold">{{ i18n.kg(c.used) }}</p><p class="text-xs text-muted">{{ c.vol > c.actual ? i18n.x('volumetrik lebih besar', 'volumetric is larger') : i18n.x('berat aktual lebih besar', 'actual weight is larger') }}</p></div>
+                <div class="rounded-xl bg-sunken p-3"><p class="text-xs font-bold text-muted">{{ i18n.x('Aktual', 'Actual') }}</p><p class="text-xl font-bold">{{ i18n.kg(c.actual) }}</p></div>
+                <div class="rounded-xl bg-sunken p-3"><p class="text-xs font-bold text-muted">{{ i18n.x('Volumetrik', 'Volumetric') }}</p><p class="text-xl font-bold">{{ i18n.kg(c.vol) }}</p><p class="text-xs text-muted">{{ c.l }}×{{ c.w }}×{{ c.h }} ÷ 6.000</p></div>
+                <div class="rounded-xl bg-brand-soft p-3"><p class="text-xs font-bold text-brand">{{ i18n.x('Dipakai', 'Used') }}</p><p class="text-xl font-bold">{{ i18n.kg(c.used) }}</p><p class="text-xs text-muted">{{ c.vol > c.actual ? i18n.x('volumetrik lebih besar', 'volumetric is larger') : i18n.x('berat aktual lebih besar', 'actual weight is larger') }}</p></div>
               </div>
               <p class="mt-3 text-sm text-muted">{{ i18n.x('Yang lebih besar dibulatkan ke atas. Cargo memiliki tagihan minimum ' + minCargo + ' kg.', 'The larger one is rounded up. Cargo has a ' + minCargo + ' kg minimum charge.') }}</p>
               <p class="mt-1 text-sm font-semibold">{{ labels.hub(c.from) }} → {{ labels.hub(c.to) }}: {{ i18n.x('zona', 'zone') }} Z{{ c.zone }}, {{ c.zone === 0 ? i18n.x('dalam satu kota', 'within one city') : '≈ ' + i18n.km(c.km) }}</p>
@@ -113,7 +113,7 @@ const HUB_IDS = new Set<string>(HUBS.map((h) => h.id));
                     </div>
                   </div>
                   @if (o.fee; as f) {
-                    <p class="mt-4 text-3xl font-extrabold tabular-nums">{{ i18n.idr(f.total) }}</p>
+                    <p class="mt-4 text-3xl font-bold tabular-nums">{{ i18n.idr(f.total) }}</p>
                     <p class="mt-1 text-sm text-muted">{{ i18n.x('Estimasi', 'Estimate') }}: <strong class="text-ink">{{ eta(o) }}</strong>{{ arrival(o) }}</p>
                     <details class="mt-3 border-t border-line pt-2">
                       <summary class="flex min-h-11 cursor-pointer items-center text-sm font-bold text-brand">{{ i18n.x('Rincian biaya', 'Price breakdown') }}</summary>
@@ -123,7 +123,7 @@ const HUB_IDS = new Set<string>(HUBS.map((h) => h.id));
                         @if (f.insurance) { <div class="flex justify-between"><dt class="text-muted">{{ i18n.x('Asuransi', 'Insurance') }}</dt><dd class="tabular-nums">{{ i18n.idr(f.insurance) }}</dd></div> }
                         @if (f.codFee) { <div class="flex justify-between"><dt class="text-muted">{{ i18n.x('Biaya COD', 'COD fee') }}</dt><dd class="tabular-nums">{{ i18n.idr(f.codFee) }}</dd></div> }
                         @if (f.discount) { <div class="flex justify-between text-ok"><dt>{{ i18n.x('Diskon promo', 'Promo discount') }}</dt><dd class="tabular-nums">−{{ i18n.idr(f.discount) }}</dd></div> }
-                        <div class="flex justify-between border-t border-line pt-1.5 font-extrabold"><dt>Total</dt><dd class="tabular-nums">{{ i18n.idr(f.total) }}</dd></div>
+                        <div class="flex justify-between border-t border-line pt-1.5 font-bold"><dt>Total</dt><dd class="tabular-nums">{{ i18n.idr(f.total) }}</dd></div>
                       </dl>
                     </details>
                     <a routerLink="/masuk" [queryParams]="{ untuk: 'ops', lanjut: '/ops/pesanan/baru' }" class="btn-primary mt-auto">{{ i18n.x('Buat pesanan ' + labels.service(o.service), 'Create ' + labels.service(o.service) + ' order') }}<app-icon name="arrow-right" [size]="15" /></a>

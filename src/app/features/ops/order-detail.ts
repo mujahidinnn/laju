@@ -147,14 +147,14 @@ const fromLocalInput = (v: string) => Date.parse(v + ':00+07:00');
                 <div class="flex justify-between"><dt class="text-muted">{{ i18n.x('Asuransi', 'Insurance') }}</dt><dd class="tabular-nums">{{ i18n.idr(s.fee.insurance) }}</dd></div>
                 <div class="flex justify-between"><dt class="text-muted">{{ i18n.x('Biaya COD', 'COD fee') }}</dt><dd class="tabular-nums">{{ i18n.idr(s.fee.codFee) }}</dd></div>
                 @if (s.fee.discount) { <div class="flex justify-between text-ok"><dt>{{ i18n.x('Diskon', 'Discount') }}</dt><dd class="tabular-nums">−{{ i18n.idr(s.fee.discount) }}</dd></div> }
-                <div class="flex justify-between border-t border-line pt-2 text-base font-extrabold"><dt>Total</dt><dd class="tabular-nums">{{ i18n.idr(s.fee.total) }}</dd></div>
+                <div class="flex justify-between border-t border-line pt-2 text-base font-bold"><dt>Total</dt><dd class="tabular-nums">{{ i18n.idr(s.fee.total) }}</dd></div>
               </dl>
             </section>
 
             @if (s.codIdr > 0) {
               <section class="card card-pad" aria-labelledby="cod-h">
                 <h2 id="cod-h" class="text-lg">COD</h2>
-                <p class="mt-1 text-2xl font-extrabold tabular-nums">{{ i18n.idr(s.codIdr) }}</p>
+                <p class="mt-1 text-2xl font-bold tabular-nums">{{ i18n.idr(s.codIdr) }}</p>
                 <p class="mt-1">
                   @if (s.codSettled) { <span class="chip-ok">{{ i18n.x('Sudah disetor ke kantor', 'Settled with the office') }}</span> }
                   @else if (s.pod?.codCollected) { <span class="chip-warn">{{ i18n.x('Diterima kurir, belum disetor', 'Collected by courier, not yet deposited') }}</span> }
