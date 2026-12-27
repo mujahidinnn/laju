@@ -8,7 +8,7 @@ import { ToneName, toneColor } from '../tone';
   host: { class: 'block rounded-3xl p-5', '[style.background]': 'bg()', '[style.color]': 'fg()' },
   template: `
     <p class="flex items-center gap-2 text-sm font-semibold" [class.text-muted]="!solid()" [class.opacity-85]="solid()"><span class="h-2 w-2 shrink-0 rounded-full" [style.background]="solid() ? 'currentColor' : color()" aria-hidden="true"></span>{{ label() }}</p>
-    <p class="num mt-2 leading-none" [class]="big() ? 'text-3xl' : 'text-4xl'">{{ shown() }}</p>
+    <p class="num mt-2 leading-none whitespace-nowrap" [class]="big() ? 'text-xl sm:text-3xl' : 'text-4xl'">{{ shown() }}</p>
     @if (hint()) { <p class="mt-2 text-xs" [class.text-muted]="!solid()" [class.opacity-80]="solid()">{{ hint() }}</p> }
     <ng-content />
   `,
