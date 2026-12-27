@@ -25,10 +25,10 @@ const SERVICE_ICON: Record<ServiceId, IconName> = { 'same-day': 'zap', express: 
       <app-photo name="port-aerial" class="absolute inset-0 -z-20" sizes="100vw" [eager]="true" position="60% 50%" />
       <div class="absolute inset-0 -z-10 bg-gradient-to-r from-hero/95 via-hero/60 to-transparent max-lg:bg-hero/75" aria-hidden="true"></div>
       <div class="page relative pb-28 pt-14 sm:pt-24 lg:pb-40">
-        <h1 id="hero-title" class="max-w-2xl text-5xl sm:text-7xl lg:text-[5.5rem]">
+        <h1 id="hero-title" class="flex max-w-3xl flex-wrap gap-x-3 text-5xl sm:gap-x-4 sm:text-7xl lg:text-[5.5rem]">
           <span class="u-solid">{{ i18n.x('Kirim.', 'Send.') }}</span>
-          <span class="u-dash ms-2 sm:ms-4">{{ i18n.x('Lacak.', 'Track.') }}</span>
-          <span class="u-dot ms-2 sm:ms-4">{{ i18n.x('Terima.', 'Receive.') }}</span>
+          <span class="u-dash">{{ i18n.x('Lacak.', 'Track.') }}</span>
+          <span class="u-dot">{{ i18n.x('Terima.', 'Receive.') }}</span>
         </h1>
         <p class="mt-6 max-w-lg text-lg text-white/80">{{ i18n.x('Laju menghubungkan 10 kota lewat hub, truk, dan pesawat. Semua bergerak sungguhan di simulasi: lacak paketnya, lalu coba jadi operator atau kurir.', 'Laju links 10 cities through hubs, trucks and planes. Everything really moves in the simulation: track a parcel, then try being the operator or the courier.') }}</p>
         <div class="mt-9 max-w-2xl rounded-[28px] bg-surface p-5 text-ink shadow-[0_20px_60px_rgb(0_0_0/0.35)] sm:p-6"><app-resi-search /></div>
@@ -124,7 +124,7 @@ const SERVICE_ICON: Record<ServiceId, IconName> = { 'same-day': 'zap', express: 
 
     <section class="page py-16 sm:py-24" aria-labelledby="demo-title">
       <div class="relative isolate overflow-hidden rounded-[32px] bg-hero p-8 text-white sm:p-14">
-        <app-photo name="van-parcels" class="absolute inset-0 -z-20" sizes="100vw" />
+        <app-photo name="warehouse-aisle" class="absolute inset-0 -z-20" sizes="100vw" position="center 60%" />
         <div class="absolute inset-0 -z-10 bg-hero/75" aria-hidden="true"></div>
         <h2 id="demo-title" reveal class="max-w-xl text-4xl sm:text-5xl">{{ i18n.x('Coba demonya', 'Try the demo') }}</h2>
         <p class="mt-4 max-w-xl text-white/70">{{ i18n.x('Tanpa kata sandi. Tindakan di satu peran langsung terlihat di peran lain, termasuk di halaman lacak ini.', 'No password. What you do in one role shows up in the others, including on these tracking pages.') }}</p>
