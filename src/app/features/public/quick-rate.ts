@@ -46,10 +46,10 @@ import { buildOffers, daysText, pickBest } from './rate-utils';
           <p class="text-lg font-bold tabular-nums">{{ i18n.idr(b.fast.fee!.total) }}</p>
         </div>
       } @else {
-        <p class="bg-sunken px-3 py-3 text-sm text-muted">{{ i18n.x('Isi berat yang valid untuk melihat harga.', 'Enter a valid weight to see prices.') }}</p>
+        <p class="rounded-xl bg-white/10 px-3 py-3 text-sm">{{ i18n.x('Isi berat yang valid untuk melihat harga.', 'Enter a valid weight to see prices.') }}</p>
       }
     </div>
-    <a routerLink="/tarif" [queryParams]="{ dari: v().from, ke: v().to, berat: v().weight }" class="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-brand hover:underline">{{ i18n.x('Kalkulator tarif lengkap', 'Full rate calculator') }}<app-icon name="arrow-right" [size]="15" /></a>
+    <a routerLink="/tarif" [queryParams]="{ dari: v().from, ke: v().to, berat: v().weight }" class="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-brand-on hover:underline">{{ i18n.x('Kalkulator tarif lengkap', 'Full rate calculator') }}<app-icon name="arrow-right" [size]="15" /></a>
     </div>
   `,
 })

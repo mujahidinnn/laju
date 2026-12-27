@@ -18,14 +18,14 @@ import { Icon } from '../../shared/components/icon';
 
       <div class="mt-8 grid gap-5 lg:grid-cols-2">
         <article class="card card-pad" [class.ring-2]="untuk() === 'ops'" [class.ring-accent]="untuk() === 'ops'">
-          <span class="grid h-11 w-11 place-items-center rounded-xl text-brand"><app-icon name="layout-dashboard" [size]="22" /></span>
+          <span class="grid h-11 w-11 place-items-center rounded-2xl bg-brand text-brand-on"><app-icon name="layout-dashboard" [size]="22" /></span>
           <h2 class="mt-4 text-xl">{{ i18n.x('Operator dispatch', 'Dispatch operator') }}</h2>
           <p class="mt-1 text-sm text-muted">{{ i18n.x('Buat pesanan, tugaskan kurir lewat drag-drop, pantau peta langsung, tangani paket gagal antar, setor COD, baca laporan.', 'Create orders, assign couriers by drag and drop, watch the live map, handle failed deliveries, settle COD, read reports.') }}</p>
-          <button type="button" class="btn-primary mt-5" (click)="asOps()"><app-icon name="log-in" [size]="16" />{{ i18n.x('Masuk sebagai operator', 'Sign in as operator') }}</button>
+          <button type="button" class="btn-primary mt-5 w-full sm:w-auto" (click)="asOps()"><app-icon name="log-in" [size]="16" />{{ i18n.x('Masuk sebagai operator', 'Sign in as operator') }}</button>
         </article>
 
         <article class="card card-pad" [class.ring-2]="untuk() === 'courier'" [class.ring-accent]="untuk() === 'courier'">
-          <span class="grid h-11 w-11 place-items-center rounded-xl text-accent-ink"><app-icon name="bike" [size]="22" /></span>
+          <span class="grid h-11 w-11 place-items-center rounded-2xl bg-accent text-accent-on"><app-icon name="bike" [size]="22" /></span>
           <h2 class="mt-4 text-xl">{{ i18n.x('Kurir', 'Courier') }}</h2>
           <p class="mt-1 text-sm text-muted">{{ i18n.x('Aplikasi ponsel untuk kurir: tugas hari ini, mulai perjalanan, tanda tangan penerima, foto bukti, COD, dan pelaporan gagal antar.', 'A mobile app for couriers: today’s tasks, start a trip, recipient signature, photo proof, COD and failed delivery reports.') }}</p>
           <label class="label mt-5" for="courier">{{ i18n.x('Pilih kurir', 'Choose a courier') }}</label>
@@ -39,7 +39,7 @@ import { Icon } from '../../shared/components/icon';
           @if (selected(); as c) {
             <p class="mt-3 flex items-center gap-2 text-sm text-muted"><app-avatar [name]="c.name" [hue]="c.hue" [size]="28" />{{ labels.vehicleKind(store.vehicle(c.vehicleId)?.kind ?? 'motor') }} · {{ store.vehicle(c.vehicleId)?.plate }}</p>
           }
-          <button type="button" class="btn-accent mt-4" (click)="asCourier()"><app-icon name="log-in" [size]="16" />{{ i18n.x('Masuk sebagai kurir', 'Sign in as courier') }}</button>
+          <button type="button" class="btn-accent mt-4 w-full sm:w-auto" (click)="asCourier()"><app-icon name="log-in" [size]="16" />{{ i18n.x('Masuk sebagai kurir', 'Sign in as courier') }}</button>
         </article>
       </div>
     </section>

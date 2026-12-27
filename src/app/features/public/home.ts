@@ -49,15 +49,15 @@ const SERVICE_ICON: Record<ServiceId, IconName> = { 'same-day': 'zap', express: 
 
     <section class="page py-16 sm:py-20" reveal><app-quick-rate class="block" /></section>
 
-    <section class="bg-sunken py-16 sm:py-24" aria-labelledby="services-title">
+    <section class="bg-sunken py-14 sm:py-24" aria-labelledby="services-title">
       <div class="page">
         <div class="flex flex-wrap items-end justify-between gap-4">
           <h2 id="services-title" reveal class="max-w-xl text-4xl sm:text-5xl">{{ i18n.x('Empat layanan, satu resi', 'Four services, one tracking number') }}</h2>
           <a routerLink="/tarif" class="btn-ghost">{{ i18n.x('Bandingkan tarif', 'Compare rates') }}</a>
         </div>
-        <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul class="-mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 [scrollbar-width:none] sm:mx-0 sm:mt-10 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden" tabindex="0" [attr.aria-label]="i18n.x('Layanan', 'Services')">
           @for (s of services(); track s.id) {
-            <li class="flex flex-col overflow-hidden rounded-3xl bg-surface" [reveal]="$index * 100">
+            <li class="flex w-[80%] shrink-0 snap-center flex-col overflow-hidden rounded-3xl bg-surface sm:w-auto" [reveal]="$index * 100">
               <app-photo [name]="s.photo" class="h-44" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
               <div class="flex flex-1 flex-col p-6" [class]="s.bg">
                 <h3 class="flex items-center gap-2.5 text-2xl"><span class="grid h-10 w-10 place-items-center rounded-xl bg-surface" [class]="s.fg"><app-icon [name]="s.icon" [size]="20" /></span>{{ labels.service(s.id) }}</h3>
@@ -74,22 +74,22 @@ const SERVICE_ICON: Record<ServiceId, IconName> = { 'same-day': 'zap', express: 
       </div>
     </section>
 
-    <section class="bg-sunken py-16 sm:py-24" aria-labelledby="how-title">
+    <section class="bg-sunken py-14 sm:py-24" aria-labelledby="how-title">
       <div class="page">
         <h2 id="how-title" reveal class="max-w-2xl text-4xl sm:text-5xl">{{ i18n.x('Dari pintu ke pintu dalam empat langkah', 'Door to door in four steps') }}</h2>
         <ol class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           @for (st of steps(); track st.icon; let i = $index) {
-            <li class="relative rounded-3xl bg-surface p-6" [reveal]="$index * 100">
-              <span class="grid h-11 w-11 place-items-center rounded-full text-lg font-bold text-white" [class]="st.dot" aria-hidden="true">{{ i + 1 }}</span>
-              <h3 class="mt-5 text-2xl">{{ st.title }}</h3>
-              <p class="mt-2 text-sm text-muted">{{ st.text }}</p>
+            <li class="relative flex gap-4 rounded-3xl bg-surface p-5 sm:block sm:p-6" [reveal]="$index * 100">
+              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full text-lg font-bold text-white" [class]="st.dot" aria-hidden="true">{{ i + 1 }}</span>
+              <div><h3 class="text-xl sm:mt-5 sm:text-2xl">{{ st.title }}</h3>
+              <p class="mt-1.5 text-sm text-muted sm:mt-2">{{ st.text }}</p></div>
             </li>
           }
         </ol>
       </div>
     </section>
 
-    <section class="page py-16 sm:py-24" aria-labelledby="hubs-title">
+    <section class="page py-14 sm:py-24" aria-labelledby="hubs-title">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 id="hubs-title" reveal class="text-4xl sm:text-5xl">{{ i18n.x('10 hub dari Medan sampai Makassar', '10 hubs from Medan to Makassar') }}</h2>
@@ -99,7 +99,7 @@ const SERVICE_ICON: Record<ServiceId, IconName> = { 'same-day': 'zap', express: 
       </div>
       <ul class="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-5">
         @for (h of hubTiles(); track h.id) {
-          <li class="flex min-h-40 flex-col justify-between rounded-3xl p-5" [class]="h.bg" [reveal]="($index % 5) * 70">
+          <li class="flex min-h-32 flex-col justify-between rounded-3xl p-4 sm:min-h-40 sm:p-5" [class]="h.bg" [reveal]="($index % 5) * 70">
             <span class="text-xs font-semibold opacity-90">{{ h.region }}</span>
             <span><span class="block text-2xl font-semibold tracking-tight">{{ h.city }}</span><span class="mt-0.5 block text-sm opacity-90">{{ h.province }}</span><span class="mt-3 block text-sm font-bold">{{ i18n.num(h.count) }} {{ i18n.x('paket', 'parcels') }}</span></span>
           </li>
@@ -122,8 +122,8 @@ const SERVICE_ICON: Record<ServiceId, IconName> = { 'same-day': 'zap', express: 
       </div>
     </section>
 
-    <section class="page py-16 sm:py-24" aria-labelledby="demo-title">
-      <div class="relative isolate overflow-hidden rounded-[32px] bg-hero p-8 text-white sm:p-14">
+    <section class="page py-14 sm:py-24" aria-labelledby="demo-title">
+      <div class="relative isolate overflow-hidden rounded-[32px] bg-hero p-5 text-white sm:p-14">
         <app-photo name="warehouse-aisle" class="absolute inset-0 -z-20" sizes="100vw" position="center 60%" />
         <div class="absolute inset-0 -z-10 bg-hero/75" aria-hidden="true"></div>
         <h2 id="demo-title" reveal class="max-w-xl text-4xl sm:text-5xl">{{ i18n.x('Coba demonya', 'Try the demo') }}</h2>

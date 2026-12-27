@@ -21,7 +21,7 @@ const AIR_KM = 600;
         <app-page-banner photo="port-aerial" titleId="cov-title" [title]="i18n.x('Jangkauan dan hub', 'Coverage and hubs')" [text]="i18n.x('Sepuluh hub di Sumatera, Jawa, Bali, dan Sulawesi. Pilih hub di peta atau di tabel untuk menyorot barisnya.', 'Ten hubs across Sumatra, Java, Bali and Sulawesi. Pick a hub on the map or in the table to highlight its row.')" position="center 45%" />
     <section class="page py-8 sm:py-10">
       <div class="mt-6 grid gap-6 lg:grid-cols-[1.5fr_1fr]">
-        <app-map class="h-[22rem] sm:h-[32rem]" [markers]="markers()" fitKey="coverage" [label]="i18n.x('Peta hub Laju', 'Laju hub map')" (picked)="pick($event)" />
+        <app-map class="h-[30rem] sm:h-[32rem]" [markers]="markers()" fitKey="coverage" [label]="i18n.x('Peta hub Laju', 'Laju hub map')" (picked)="pick($event)" />
         <div class="overflow-x-auto rounded-2xl border border-line bg-surface" tabindex="0" role="region" [attr.aria-label]="i18n.x('Daftar hub, dapat digulir', 'Hub list, scrollable')">
           <table class="tbl">
             <caption class="sr-only">{{ i18n.x('Daftar hub dengan jumlah kurir dan kendaraan', 'Hubs with courier and vehicle counts') }}</caption>
